@@ -24,8 +24,9 @@ def main():
     os.makedirs(args.outdir, exist_ok=True)
 
     X = np.load(args.X)
-    feat_df = pd.read_csv(args.features, sep="\t", header=None)
-    distances = feat_df.iloc[:, -1].values.astype(int)
+    feat_df = pd.read_csv(args.features, sep="\t", header=None,
+                          names=["chrom", "bin_i", "bin_j"])
+    distances = (feat_df["bin_j"] - feat_df["bin_i"]).values.astype(int)
 
     true_frac = pd.read_csv(args.true_fractions, sep="\t", index_col=0)
     K = true_frac.shape[1]

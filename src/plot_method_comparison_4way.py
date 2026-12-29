@@ -22,8 +22,8 @@ pred_pca = d['pred_pca']
 cell_types = ['CD4_SP', 'DN', 'DP', 'Treg_GFP']
 mix_names = ['equal', 'CD4_dom', 'CD4_DN_dom', 'Treg_rare', 'gradient', 'extreme']
 
-# Load full-genome THUNDER
-thunder_H = pd.read_csv('output/simulation_100000/thunder_H_fullgenome.tsv', sep='\t')
+# Load full-genome THUNDER (v2: same pipeline run that also exports W)
+thunder_H = pd.read_csv('output/simulation_100000/thunder_H_fullgenome_v2.tsv', sep='\t', index_col=0)
 thunder_mat = thunder_H.values  # 10 x 4
 
 # Map components to cell types via pure samples

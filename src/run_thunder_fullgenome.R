@@ -6,11 +6,12 @@
 # Runtime: ~28 min on full genome (1.17M features, nrun=10)
 
 args <- commandArgs(trailingOnly = TRUE)
-if (length(args) < 2) {
-  stop("Usage: Rscript run_thunder_fullgenome.R <input.tsv> <output_H.tsv>")
+if (length(args) < 3) {
+  stop("Usage: Rscript run_thunder_fullgenome.R <input.tsv> <output_H.tsv> <output_W.tsv>")
 }
 input_path <- args[1]
 output_path <- args[2]
+output_W_path <- args[3]
 
 user_lib <- "/home/koki/R/x86_64-conda-linux-gnu-library/4.5"
 .libPaths(c(user_lib, .libPaths()))
@@ -50,6 +51,9 @@ cat("  Selected features:", nrow(subset_mix), "/", sum(keep), "\n")
 if (nrow(subset_mix) == 0) {
   cat("  WARNING: No features selected! Using initial NMF result.\n")
   H_final <- coef(fit_init)
+  W_final <- basis(fit_init)
+  selected_features <- raw_mix$feature_name[keep]
+  used_fallback <- TRUE
 } else {
   # Step 3: Second NMF
   cat("\n[Step 3] Second NMF on selected features (K=4, nrun=10)...\n")
@@ -62,6 +66,9 @@ if (nrow(subset_mix) == 0) {
   cat("  Done in", round(elapsed/60, 1), "min\n")
 
   H_final <- coef(fit_final)
+  W_final <- basis(fit_final)
+  selected_features <- subset_mix$feature_name
+  used_fallback <- FALSE
 }
 
 # Proportions
@@ -70,4 +77,11 @@ cat("\n=== THUNDER Estimated Proportions (Full Genome) ===\n")
 print(round(t(H_norm), 3))
 
 write.table(t(H_norm), output_path, sep="\t", quote=FALSE)
-cat("\n[saved]", output_path, "\n")
+
+# Save W with feature info
+cat("\n[save W] Selected features:", length(selected_features),
+    ", fallback:", used_fallback, "\n")
+out_W <- data.frame(feature_name=selected_features, W_final)
+write.table(out_W, output_W_path, sep="\t", quote=FALSE, row.names=FALSE)
+
+cat("\n[saved]", output_path, output_W_path, "\n")

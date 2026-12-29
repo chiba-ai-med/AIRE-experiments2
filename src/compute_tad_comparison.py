@@ -11,8 +11,8 @@ Inputs:
   output/simulation_100000/features.tsv
   output/nmf_simulation_100000/W_nmf_k4.tsv
   output/nmf_simulation_100000/H_nmf_k4.tsv
-  output/simulation_100000/thunder_W_k4.tsv
-  output/simulation_100000/thunder_H_k4_raw.tsv
+  output/simulation_100000/thunder_W_fullgenome_v2.tsv
+  output/simulation_100000/thunder_H_fullgenome_v2.tsv
 
 Output:
   output/simulation_100000/tad_comparison.npz
@@ -40,12 +40,13 @@ model_std = NMF(n_components=4, init="nndsvd", random_state=42, max_iter=500)
 W_std = model_std.fit_transform(np.maximum(X, 0))
 H_std = model_std.components_
 
-thunder_w_df = pd.read_csv(f"{sim_dir}/thunder_W_k4.tsv", sep="\t")
+thunder_w_df = pd.read_csv(f"{sim_dir}/thunder_W_fullgenome_v2.tsv", sep="\t")
 W_thunder_raw = thunder_w_df.iloc[:, 1:].values
 thunder_features = thunder_w_df["feature_name"].values
 thunder_feat_to_idx = {f: i for i, f in enumerate(thunder_features)}
-H_thunder_raw = np.loadtxt(f"{sim_dir}/thunder_H_k4_raw.tsv",
-                           delimiter="\t", skiprows=1)
+H_thunder_df = pd.read_csv(f"{sim_dir}/thunder_H_fullgenome_v2.tsv",
+                           sep="\t", index_col=0)
+H_thunder_raw = H_thunder_df.values.T
 
 
 def map_components(H, n_pure=4):

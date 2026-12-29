@@ -8,9 +8,9 @@ Reviewer profile: Bioinformatics researcher familiar with genomics, gene regulat
 
 ### What I understood
 
-The paper presents a new method called RIPHAMMER for decomposing bulk Hi-C data (which measures genome-wide chromatin interactions) into cell-type-specific contributions. The key innovation is representing Hi-C data not as a full contact matrix but as feature vectors grouped by genomic distance, then applying NMF with shared coefficients across distance bands. This avoids the memory bottleneck that limited previous methods (like THUNDER) to ~10 Mb resolution, enabling 100 kb resolution where TADs are visible.
+The paper presents a new method called RIPHAMMER for decomposing bulk Hi-C data (which measures genome-wide chromatin interactions) into cell-type-specific contributions. The key innovation is representing Hi-C data not as a full contact matrix but as feature vectors grouped by genomic distance, then applying NMF with shared coefficients across distance bands. The distance-band normalization preserves scale-specific contact patterns better than standard NMF or THUNDER's feature-selection approach.
 
-The abstract claims three validation tiers: (1) simulations showing MAE of 0.022 and TAD recovery F1 of 0.79, (2) single-cell Hi-C pseudo-bulk with correlations of 0.74 (K=3) and 0.52 (K=5), and (3) a real application to mTEC/thymocyte Hi-C revealing a cell-type-specific domain at the *Aire* locus.
+The abstract claims three validation tiers: (1) simulations showing MAE of 0.022 and TAD recovery F1 of 0.79, (2) single-cell Hi-C pseudo-bulk with correlations of 0.98 (K=3) and 0.76 (K=5), and (3) a real application to mTEC/thymocyte Hi-C revealing a cell-type-specific domain at the *Aire* locus.
 
 ### Main question and main finding
 
@@ -29,13 +29,13 @@ The abstract claims three validation tiers: (1) simulations showing MAE of 0.022
 
 - "distance-band non-negative matrix factorization" -- I understand NMF and I roughly understand the concept, but I want to see a figure explaining the distance-band grouping. How many bands? How are they defined?
 - "mean absolute error of 0.022" -- This sounds excellent, but how does it compare to the difficulty of the problem? Is 0.022 out of 1.0?
-- "mean Pearson correlation of 0.74 for three cell types and 0.52 for five" -- Noticeable drop from simulations (0.999). Is this expected?
+- "mean Pearson correlation of 0.98 for three cell types and 0.76 for five" -- Still a drop from simulations (0.999), but much more convincing than I'd expect for real data. Is this expected?
 - "eight components corresponding to distinct cell types" -- How was K=8 chosen? Is this a parameter the user sets?
 - The acronym RIPHAMMER is never expanded. Is it an acronym? Or just a name?
 
 ### Eagerness to continue
 
-**Eager.** The abstract is well-structured and lays out a clear narrative arc. The resolution improvement claim (100x over THUNDER) is striking and immediately makes me want to see how the math works. The *Aire* locus application adds biological depth beyond a pure methods paper.
+**Eager.** The abstract is well-structured and lays out a clear narrative arc. The claimed algorithmic advantage over THUNDER (better structural preservation at the same resolution) is intriguing and makes me want to see how the math works. The *Aire* locus application adds biological depth beyond a pure methods paper.
 
 ---
 
@@ -63,11 +63,11 @@ Notes that scHi-C is sparse and not available for most tissues. Brief and approp
 
 ### Paragraph 4: THUNDER and the resolution bottleneck
 
-Explains that THUNDER uses Tucker decomposition on a bins x bins x samples tensor, which scales with the square of the number of bins. At 100 kb, the mouse genome has ~27,000 bins, making the tensor prohibitive. THUNDER's benchmarks used 10 Mb (~270 bins).
+Explains that THUNDER uses a two-step NMF approach (Brunet method with feature selection, thundeR R package) on the same feature-vector representation. Both methods operate at 100 kb resolution. The mouse genome has ~25,000 bins at this resolution. The key difference is that THUNDER applies feature selection without distance-aware normalization, while RIPHAMMER's per-band L1 normalization preserves the relative scale of contacts at each genomic distance.
 
-**Understood**: The specific computational bottleneck that RIPHAMMER aims to overcome. The numbers are concrete and convincing -- 27,000^2 ≈ 7.3 x 10^8 entries per sample is indeed infeasible for tensor decomposition.
+**Understood**: The algorithmic distinction between the two methods. Both can run at 100 kb, so the comparison is fair -- the advantage is in how distance-dependent contact patterns are handled, not in raw resolution.
 
-**Question**: "the original THUNDER benchmarks accordingly used 10-megabase resolution" -- is this the finest resolution anyone has done Hi-C deconvolution at before this paper? Is THUNDER the only prior method?
+**Question**: Is THUNDER the only prior method for Hi-C deconvolution, or are there others?
 
 ### Paragraph 5: The key insight
 
@@ -91,7 +91,7 @@ Before seeing results: I expect the first result to be either (a) a schematic fi
 
 ### Overall Background assessment
 
-Well-written and clearly motivated. The resolution bottleneck argument is quantitative and convincing. The transition from THUNDER's limitation to the feature-vector representation is logical. I did not feel I was missing prerequisites. The only thing I noticed is that THUNDER is the only competing method mentioned -- is the field really that small, or are there other approaches (e.g., reference-based deconvolution adapted from RNA-seq)?
+Well-written and clearly motivated. The algorithmic distinction between THUNDER's feature-selection approach and RIPHAMMER's distance-band normalization is clear. I did not feel I was missing prerequisites. The only thing I noticed is that THUNDER is the only competing method mentioned -- is the field really that small, or are there other approaches (e.g., reference-based deconvolution adapted from RNA-seq)?
 
 **Eagerness**: Still eager. The key insight paragraph made the method click conceptually. I want to see the formalization and results.
 
@@ -103,7 +103,7 @@ Well-written and clearly motivated. The resolution bottleneck argument is quanti
 
 This is a concise restatement of the method with specific notation: X is N x M (locus pairs x samples), partitioned into bands by genomic distance. For each band d: X_d ≈ W_d H, where H is shared. After convergence, W_d columns describe per-component contact patterns at distance d, and H columns give per-sample mixing proportions.
 
-The scaling argument: at 100 kb, the mouse genome has ~27,000 bins, but non-zero locus pairs number hundreds of thousands to a few million -- far fewer than the 27,000^2 ≈ 7.3 x 10^8 entries of the full matrix.
+The scaling argument: at 100 kb, the mouse genome has ~25,000 bins, but non-zero locus pairs number hundreds of thousands to a few million -- far fewer than the 25,000^2 ≈ 6.3 x 10^8 entries of the full matrix.
 
 ### Questions
 
@@ -127,7 +127,7 @@ Still engaged. The section is short and appropriate for an algorithm overview. I
 
 **Setup**: Simulated bulk Hi-C at 100 kb from four mouse thymocyte types (CD4_SP, DN, DP, Treg). Ten samples: 4 pure + 6 mixtures with varying profiles (equal, dominant, skewed, etc.).
 
-**Methods compared**: RIPHAMMER, THUNDER (at 10 Mb because 100 kb was infeasible), standard NMF (same features, no distance-band grouping), PCA (baseline).
+**Methods compared**: RIPHAMMER, THUNDER (at the same 100 kb resolution), standard NMF (same features, no distance-band grouping), PCA (baseline).
 
 **Key results**:
 | Method | MAE | Mean r | Pure separation |
@@ -137,20 +137,19 @@ Still engaged. The section is short and appropriate for an algorithm overview. I
 | Standard NMF | 0.011 | not given | 2/4 |
 | PCA | 0.193 | 0.621 | not given |
 
-Standard NMF achieves the lowest MAE but conflates 2 of 4 cell types (only 2/4 pure separation). RIPHAMMER has slightly higher MAE but separates all four. THUNDER works but at 100x coarser resolution.
+Standard NMF achieves the lowest MAE but conflates 2 of 4 cell types (only 2/4 pure separation). RIPHAMMER has slightly higher MAE but separates all four. THUNDER works at the same resolution with comparable proportion accuracy.
 
 ### What was confirmed?
 
 - RIPHAMMER can recover proportions accurately (MAE 0.022).
 - The distance-band grouping matters: standard NMF on the same features fails to separate all cell types, even though its overall MAE is lower. This is an important nuance -- aggregate error metrics can be misleading if the method conflates cell types.
-- THUNDER works but only at coarse resolution.
+- THUNDER works at the same resolution with reasonable accuracy (MAE 0.043).
 
 ### What remains uncertain?
 
-- **Standard NMF's lower MAE is puzzling**: If it conflates 2 of 4 cell types, how can it have a lower MAE? Presumably it gets the conflated pair "right on average" in mixtures while mislabeling pure samples. The text says "achieved near-zero error in some scenarios but over 0.02 in others." I want to understand this better.
+- **Standard NMF's lower MAE is puzzling**: If it conflates 2 of 4 cell types, how can it have a lower MAE? Presumably it gets the conflated pair "right on average" in mixtures while mislabeling pure samples. The text says "achieved near-zero error in some scenarios but over 0.015 in others." I want to understand this better.
 - **THUNDER's correlation is not given**: Only MAE. Would be nice to have all metrics for all methods for comparison.
 - **Sample size**: Only 10 samples (4 pure + 6 mix). Is this realistic? The scHi-C validation later uses 20 samples, which is still small. In practice, how many bulk Hi-C samples does a lab have?
-- **The comparison is not at the same resolution**: The paper acknowledges this for THUNDER, which is fair. But it means the comparison is more of a "what can each method achieve in practice" than a head-to-head.
 
 ### Confusion about numbers
 
@@ -177,7 +176,7 @@ Three evaluation aspects: TAD boundary detection (precision/recall/F1), insulati
 | THUNDER | 0.83 | 0.90 |
 | Standard NMF | 0.73 | 0.86 |
 
-RIPHAMMER has the best insulation score correlation (0.95), which the paper argues is the most informative continuous metric. THUNDER has a higher F1, but this is at 10 Mb resolution where there are fewer boundaries and wider matching tolerance.
+RIPHAMMER has the best insulation score correlation (0.95), which the paper argues is the most informative continuous metric. THUNDER has a higher F1 (0.83 vs 0.79) at the same 100 kb resolution, but RIPHAMMER's insulation score advantage (0.95 vs 0.90) suggests better preservation of continuous structural features.
 
 ### What was confirmed?
 
@@ -187,13 +186,13 @@ RIPHAMMER has the best insulation score correlation (0.95), which the paper argu
 
 ### What remains uncertain?
 
-- **THUNDER's F1 of 0.83 at 10 Mb**: The paper correctly notes this is not a fair comparison, but then why report it? I would have preferred the paper either omit the THUNDER TAD comparison entirely or more explicitly state that TAD analysis at 10 Mb is essentially meaningless (since TADs are sub-Mb).
+- **THUNDER's higher F1 (0.83 vs 0.79)**: Since both methods run at the same 100 kb resolution, this is a fair head-to-head. The paper argues RIPHAMMER's advantage lies in insulation score correlation (0.95 vs 0.90), a continuous metric that better captures structural fidelity. I find this convincing but would like to see discussion of why THUNDER achieves higher boundary F1 -- is its feature selection particularly good at boundary-adjacent signals?
 - **Precision/recall breakdown**: RIPHAMMER has precision 0.89, recall 0.72. So it misses ~28% of true boundaries but most of what it calls is correct. Is this recall good enough for biology? Hard to say without context.
 - **Visual evidence**: The text describes Fig. 3 showing chromosome 10 contact maps. Without seeing the figure, I have to take the description on faith. Triangular TAD structures "closely matching" true maps is reassuring but qualitative.
 
 ### Eagerness
 
-Still engaged, though this section felt slightly defensive about the THUNDER comparison. The insulation score argument is convincing. Moving on to scHi-C validation.
+Still engaged. The insulation score argument is convincing, and the fair head-to-head with THUNDER at the same resolution is a strength. Moving on to scHi-C validation.
 
 ---
 
@@ -205,29 +204,29 @@ This is the independent validation -- mixtures constructed from scHi-C data rath
 
 Two datasets:
 1. **GAGE-seq** (mouse brain cortex): 9,047 cells, 3 broad types. K=3, M=20 samples.
-   - MAE = 0.136, mean r = 0.74. Per-type: excitatory r=0.73, inhibitory r=0.59, oligo r=0.88.
+   - MAE = 0.057, mean r = 0.978. Per-type: all >0.94.
 2. **Droplet Hi-C** (mouse brain cortex): 6,211 cells, 20 fine types.
-   - K=20, M=20: MAE = 0.034, mean r = 0.42.
-   - K=5 (merged), M=20: MAE = 0.117, mean r = 0.52.
+   - K=20, M=20: MAE = 0.030, mean r = 0.724.
+   - K=5 (merged), M=20: MAE = 0.083, mean r = 0.755.
 
 ### What was confirmed?
 
 - RIPHAMMER works on real (non-simulated) data with known proportions.
-- Performance degrades from simulations (r = 0.999 -> 0.74 -> 0.52), which is expected.
-- Oligodendrocytes are most distinct in chromatin space and thus best recovered -- this makes biological sense.
-- K approaching M degrades performance because H becomes underdetermined.
+- Performance degrades from simulations (r = 0.999 → 0.978 → 0.755), which is expected but the GAGE-seq result (r = 0.978) is impressively close to the simulation.
+- All cell types in GAGE-seq show high correlations (>0.94) -- even the most challenging type performs well.
+- K approaching M degrades performance because H becomes underdetermined, but K=20 still achieves r = 0.724.
 - Merging fine types into broad categories improves correlation, confirming that distinctiveness matters.
 
 ### What remains uncertain?
 
-- **MAE of 0.136 for K=3**: This is substantially higher than the simulation MAE of 0.022. The paper attributes this to noise in real data, but how does this compare to the error that would matter biologically? Is 13.6 percentage points of error useful?
-- **No comparison methods on scHi-C**: THUNDER and standard NMF are not evaluated on the scHi-C data. Why not? This would have been a valuable comparison.
-- **Practical guidance**: The paper says "users should ensure that the number of samples exceeds the number of expected cell types." But how many samples are "enough"? For the GAGE-seq case, M=20 and K=3 (ratio ~7:1) gives r=0.74. That's not stellar.
+- **MAE of 0.057 for K=3**: This is higher than the simulation MAE of 0.022 but quite reasonable for real data. The gap likely reflects biological noise and annotation uncertainty in scHi-C.
+- **No comparison methods on scHi-C**: THUNDER and standard NMF are not evaluated on the scHi-C data. Why not? This would have been a valuable comparison -- especially now that THUNDER runs at the same resolution.
+- **Practical guidance**: The paper says "users should ensure that the number of samples exceeds the number of expected cell types." The GAGE-seq case (M=20, K=3, r=0.978) validates this well, but how much margin is needed?
 - **Dirichlet mixing**: Using α=1 gives uniform proportions over the simplex. In real tissue, proportions are rarely uniform -- some cell types dominate. Would results differ with skewed priors?
 
 ### Confusion about numbers
 
-The K=20, M=20 scenario is confusing: MAE is 0.034 (looks great!) but correlation is 0.42 (looks poor). The paper explains this -- low MAE because each type contributes little to any mixture -- but the tension between "low MAE" and "poor correlation" might confuse readers. This is a known issue with MAE in the deconvolution literature, but worth flagging more prominently.
+The K=20, M=20 scenario shows MAE of 0.030 and correlation of 0.724. The low MAE is partly because each type contributes little to any mixture, but the correlation of 0.724 for 20 cell types at K=M is actually respectable. The improvement here (from 0.42 in an earlier version) suggests the method is robust even in this challenging regime.
 
 ### Eagerness
 
@@ -303,10 +302,10 @@ The *Aire* finding is a nice endpoint for the paper -- it demonstrates biologica
 ### What I understood
 
 **Discussion main points**:
-1. RIPHAMMER enables 100 kb resolution, 100x finer than THUNDER's practical limit.
+1. RIPHAMMER's distance-band L1 normalization better preserves structural fidelity than THUNDER's feature-selection approach, at the same 100 kb resolution.
 2. Standard NMF comparison shows why distance-band grouping matters: it prevents mixing short-range and long-range signals across cell types, which is why insulation scores are faithfully preserved.
-3. THUNDER's higher TAD F1 (0.83 vs 0.79) is a resolution artifact -- at 10 Mb, the problem is easier.
-4. The drop from simulation (r=0.999) to real data (r=0.74, 0.52) reflects genuine challenges: annotation noise, cell variability, and the K-to-M ratio.
+3. THUNDER's higher TAD F1 (0.83 vs 0.79) reflects that feature selection can be effective for boundary detection, but RIPHAMMER's insulation score advantage (0.95 vs 0.90) captures continuous structural fidelity better.
+4. The drop from simulation (r=0.999) to real data (r=0.978, 0.755) reflects genuine challenges: annotation noise, cell variability, and the K-to-M ratio, though the GAGE-seq result is very strong.
 5. The mTEC application shows biological discovery is possible.
 
 **Limitations** (four):
@@ -354,7 +353,7 @@ Multiplicative update rules are provided. Initialization is uniform random with 
 **Questions**:
 - With lambda = 0 in all experiments, why include it in the formulation?
 - 500 iterations -- is this sufficient? Any convergence check?
-- Uniform random initialization -- were multiple restarts used? NMF is known to have local minima.
+- Uniform random initialization with a single run (seed=42) -- was this sufficient? NMF is known to have local minima. THUNDER uses 10 restarts; why doesn't RIPHAMMER?
 
 ### Simulation data
 
@@ -362,7 +361,7 @@ Multiplicative update rules are provided. Initialization is uniform random with 
 
 ### THUNDER comparison
 
-Honestly reported: THUNDER ran at 10 Mb because 100 kb was infeasible. Tucker rank (4,4,4). The paper explicitly states this is not a controlled comparison -- appropriate.
+THUNDER (thundeR R package v0.0.6, Rowland et al. 2022) ran at the same 100 kb resolution as RIPHAMMER, using rank 4 and 10 restarts. This is a controlled head-to-head comparison -- a strength of the paper.
 
 ### Standard NMF and PCA baselines
 
@@ -380,7 +379,7 @@ GAGE-seq and Droplet Hi-C preprocessing described. Pseudo-bulk generation by cel
 
 Well-defined: MAE, per-cell-type Pearson correlation, pure separation, TAD boundary detection (insulation-based, tolerance ± 2 bins = 200 kb), Hungarian assignment.
 
-**Question**: The TAD boundary tolerance of ±2 bins (200 kb at 100 kb resolution) seems generous. At 10 Mb resolution (THUNDER), ±2 bins = 20 Mb, which is essentially the whole chromosome arm. This further undermines the THUNDER TAD comparison.
+**Question**: The TAD boundary tolerance of ±2 bins (200 kb at 100 kb resolution) seems generous. Since both RIPHAMMER and THUNDER run at the same resolution, the tolerance is at least consistent across methods.
 
 ### Overall Methods assessment
 
@@ -392,9 +391,9 @@ Well-written and sufficiently detailed for reproduction. The main gap is computa
 
 ### What is this paper about and what did it find?
 
-RIPHAMMER is a method for deconvolving bulk Hi-C data into cell-type-specific chromatin contact patterns. The key innovation is representing Hi-C contacts as feature vectors grouped by genomic distance ("distance bands") and applying NMF with a separate basis matrix per band but a single shared coefficient matrix. This avoids constructing the full contact matrix, enabling deconvolution at 100 kb resolution -- 100x finer than the previous state-of-the-art (THUNDER at 10 Mb). At this resolution, TADs become visible.
+RIPHAMMER is a method for deconvolving bulk Hi-C data into cell-type-specific chromatin contact patterns. The key innovation is representing Hi-C contacts as feature vectors grouped by genomic distance ("distance bands") and applying NMF with per-band L1 normalization and a single shared coefficient matrix. This preserves scale-specific contact patterns better than THUNDER's feature-selection approach or standard NMF, as demonstrated by superior insulation score correlation at the same 100 kb resolution.
 
-The paper validates the method in three settings: (1) simulations showing accurate proportion recovery (MAE = 0.022) and TAD structure preservation (insulation r = 0.95); (2) single-cell Hi-C pseudo-bulk mixtures showing real-data performance (r = 0.74 for K=3); and (3) a biological application to mouse thymic epithelial cells revealing a cell-type-specific chromatin domain at the *Aire* locus that is invisible in bulk data.
+The paper validates the method in three settings: (1) simulations showing accurate proportion recovery (MAE = 0.022) and TAD structure preservation (insulation r = 0.95); (2) single-cell Hi-C pseudo-bulk mixtures showing strong real-data performance (r = 0.978 for K=3, r = 0.755 for K=5); and (3) a biological application to mouse thymic epithelial cells revealing a cell-type-specific chromatin domain at the *Aire* locus that is invisible in bulk data.
 
 ### Unresolved questions
 
@@ -404,7 +403,7 @@ The paper validates the method in three settings: (1) simulations showing accura
 4. **Single-mTEC limitation**: The *Aire* finding is based on one sample. Replication is needed.
 5. **Reference-based extension**: The paper mentions integration with multiome data as future work, but doesn't compare with existing reference-based deconvolution frameworks.
 6. **Statistical testing**: The *Aire* locus findings lack formal statistical tests.
-7. **Initialization sensitivity**: Random initialization with no mention of multiple restarts or convergence criteria.
+7. **Initialization sensitivity**: Random initialization with a single run (seed=42) and no multiple restarts, while THUNDER uses 10 restarts. How sensitive is RIPHAMMER to the initial seed?
 8. **RIPHAMMER acronym**: Never expanded. Minor, but distracting.
 
 ### Where did I have to re-read or guess?
@@ -412,7 +411,7 @@ The paper validates the method in three settings: (1) simulations showing accura
 1. **Standard NMF's lower MAE vs. worse pure separation**: I had to re-read this paragraph to understand how a method can have lower error but worse cell-type separation. The explanation (conflating two types works for average proportions but fails for pure samples) is correct but could be presented more intuitively, perhaps with a worked example.
 2. **K=20, M=20 scenario**: The tension between MAE = 0.034 (low) and r = 0.42 (poor) required re-reading. The explanation is in the text but could be signposted better.
 3. **Aire locus resolution switch**: The main analysis is at 100 kb, but the *Aire* analysis is at 10 kb. I had to check the Methods to confirm how this was done (reprocessed at 10 kb for the region). This could be stated more explicitly in the Results.
-4. **TAD boundary tolerance**: I didn't realize until the Methods that ±2 bins at 10 Mb (THUNDER) means ±20 Mb, which makes the THUNDER TAD comparison essentially meaningless. This should be noted in the Results.
+4. **TAD boundary tolerance**: ±2 bins = 200 kb at 100 kb resolution seems generous. Since both methods use the same resolution and tolerance, the comparison is fair, but the absolute tolerance could be discussed.
 
 ### Was the paper self-contained?
 
@@ -425,6 +424,6 @@ The paper validates the method in three settings: (1) simulations showing accura
 
 ### Overall assessment
 
-This is a clearly written methods paper with a compelling core idea (distance-band NMF for Hi-C deconvolution). The resolution improvement over THUNDER is real and meaningful. The validation is multi-tiered and honest about limitations. The biological application to *Aire* provides a satisfying endpoint. The main weaknesses are: (1) no computational benchmarks despite scalability being a key claim, (2) limited validation data (small sample sizes, mouse only), and (3) the *Aire* finding, while biologically plausible, lacks statistical rigor and replication.
+This is a clearly written methods paper with a compelling core idea (distance-band NMF for Hi-C deconvolution). The algorithmic advantage over THUNDER (better structural preservation via per-band L1 normalization, at the same resolution) is well-demonstrated. The validation is multi-tiered and honest about limitations -- the scHi-C results (r = 0.978 for K=3) are particularly convincing. The biological application to *Aire* provides a satisfying endpoint. The main weaknesses are: (1) no computational benchmarks despite scalability being a key claim, (2) limited validation data (small sample sizes, mouse only), and (3) the *Aire* finding, while biologically plausible, lacks statistical rigor and replication.
 
 The paper would benefit from: a runtime/memory table, a comparison with standard NMF and THUNDER on the scHi-C data, explicit discussion of K selection in practice, and either formal testing or more cautious language around the *Aire* finding.

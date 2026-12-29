@@ -35,10 +35,11 @@ model_std = NMF(n_components=4, init='nndsvd', random_state=42, max_iter=500)
 W_std = model_std.fit_transform(np.maximum(X, 0))
 H_std = model_std.components_
 
-thunder_w_df = pd.read_csv('output/simulation_100000/thunder_W_k4.tsv', sep='\t')
+thunder_w_df = pd.read_csv('output/simulation_100000/thunder_W_fullgenome_v2.tsv', sep='\t')
 thunder_features = thunder_w_df['feature_name'].values
 W_thunder_raw = thunder_w_df.iloc[:, 1:].values
-H_thunder_raw = np.loadtxt('output/simulation_100000/thunder_H_k4_raw.tsv', delimiter='\t', skiprows=1)
+H_thunder_df = pd.read_csv('output/simulation_100000/thunder_H_fullgenome_v2.tsv', sep='\t', index_col=0)
+H_thunder_raw = H_thunder_df.values.T
 
 def map_components(H, n_pure=4):
     H_norm = H / H.sum(axis=0, keepdims=True)

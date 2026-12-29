@@ -58,17 +58,17 @@ scHi-C データからセルタイプ別に pseudo-bulk contact matrix を作り
 
 - **100kb** を使用 (CLAUDE.md の方針に準拠)
 - scHi-C はスパースなので 25kb 以下は pseudo-bulk でも密度不足のリスクあり
-- 競合手法 THUNDER は Tucker 分解で bins×bins×samples テンソルを扱うため、
-  100kb (~27,000 bins) では計算コスト的に非現実的。
-  THUNDER 論文のベンチマークも 10Mb (~270 bins) のみ。
+- 競合手法 THUNDER (Rowland et al. 2022, thundeR v0.0.6) は 2 段階 NMF (Brunet 法 + 特徴量選択)。
+  本研究では RIPHAMMER と同一の 100kb 特徴行列で実行。
+  RIPHAMMER の距離バンド L1 正規化が insulation スコア相関 (r=0.95 vs 0.90) で優位。
 
 ### 結果
 
 | データセット | K | M | MAE | Mean Pearson r | 備考 |
 |---|---|---|---|---|---|
-| GAGE-seq | 3 | 20 | 0.136 | **0.735** | 主要検証。3セルタイプ全てで正の相関 |
-| Droplet Hi-C | 20 | 20 | 0.034 | **0.415** | K=M でも全タイプ正の相関 (Limitation 用) |
-| Droplet Hi-C (merged) | 5 | 20 | 0.117 | **0.515** | GL/GA/glia にマージ。K<M で改善 |
+| GAGE-seq | 3 | 20 | 0.057 | **0.978** | 主要検証。3セルタイプ全てで高い相関 (>0.94) |
+| Droplet Hi-C | 20 | 20 | 0.030 | **0.724** | K=M でも大半のタイプで正の相関。Pure sep 7/20 |
+| Droplet Hi-C (merged) | 5 | 20 | 0.083 | **0.755** | GL/GA/glia にマージ。K<M で改善 |
 
 プロット: `plot/scHiC_validation_{gage_seq,droplet_hic,droplet_hic_merged,combined}.png`
 

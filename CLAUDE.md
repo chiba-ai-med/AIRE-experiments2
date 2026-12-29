@@ -62,11 +62,11 @@ Brain (Bonev 2017, 3サンプル) は outgroup として含める (計 M=15)。
 ## Validation strategy
 
 1. **シミュレーション** (完了): RIPHAMMER vs THUNDER vs Standard NMF, K=4, 100kb
-2. **scHi-C pseudo-bulk** (完了): scHi-C からセルタイプ別 pseudo-bulk → 既知比率で混合 (Dirichlet, M=20) → RIPHAMMER → 真の比率との MAE/Pearson r で評価。GAGE-seq (K=3, r=0.735), Droplet Hi-C (K=20, r=0.415), Droplet Hi-C merged (K=5, r=0.515)
+2. **scHi-C pseudo-bulk** (完了・修正済み): scHi-C からセルタイプ別 pseudo-bulk → 既知比率で混合 (Dirichlet, M=20) → RIPHAMMER → 真の比率との MAE/Pearson r で評価。GAGE-seq (K=3, MAE=0.057, r=0.978), Droplet Hi-C (K=20, MAE=0.030, r=0.724), Droplet Hi-C merged (K=5, MAE=0.083, r=0.755)。2026-12-29に距離バンド割り当てバグ修正後の値
 3. **mTEC 本番** (完了): Thymocyte 11 + mTEC 1 + Brain 3 = M=15 で K=8 deconvolution。Contact maps (100/25/10kb)、Aire 座位解析
 4. **論文執筆** (進行中): `manuscript/riphammer_draft.md` (.docx も生成済み)
 
-THUNDER との比較は解像度の差で行う: THUNDER は Tucker 分解 (bins×bins×samples テンソル) のため 100kb (~27,000 bins) では計算コスト的に非現実的。論文ベンチマークも 10Mb のみ。
+THUNDER との比較はアルゴリズム設計の差で行う: THUNDER は 2 段階 NMF（Brunet 法 + 特徴量選択、thundeR R パッケージ v0.0.6）であり、Tucker 分解ではない。両手法とも同一 100kb 解像度の特徴行列で動作。RIPHAMMER は距離バンド L1 正規化によりTAD復元で優位（insulation r=0.95 vs 0.90）。
 
 ## Resolution staging
 

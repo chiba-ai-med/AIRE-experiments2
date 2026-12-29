@@ -1,11 +1,33 @@
 # Verification Report: RIPHAMMER Manuscript
 
-Verification date: 2026-12-29
+Verification date: 2026-12-29 (initial), 2026-12-29 (audit update)
 Verifier: Automated verification agent
 
 ---
 
-## Summary
+## Audit Update (2026-12-29)
+
+**3 件の重大な問題を発見・修正**:
+
+### A. scHi-C 距離バンドバグ修正
+`scHiC_fit.py` が `bin_j` を距離として使用していた（正: `bin_j - bin_i`）。修正後の値:
+- GAGE-seq K=3: MAE 0.136→0.057, r 0.735→0.978
+- Droplet K=20: MAE 0.034→0.030, r 0.415→0.724
+- Droplet merged K=5: MAE 0.117→0.083, r 0.515→0.755
+
+**下記 Claim 10-13 の値は旧値。原稿は修正済み。**
+
+### B. THUNDER 誤認修正
+THUNDER は Tucker 分解ではなく 2 段階 NMF（Brunet 法 + 特徴量選択、thundeR v0.0.6）。100kb で動作（10Mb ではない）。引用も Rowland et al. 2022 PLoS Genet に修正。
+
+### C. RIPHAMMER restarts 修正
+原稿が「10 random restarts」と記述していたが、実際は single run (seed=42)。修正済み。
+
+---
+
+## Summary (initial verification, pre-audit)
+
+**注意**: 以下は監査前の初回検証結果。scHi-C 数値と THUNDER 関連は古い。
 
 - **26 claims** checked from the claim-evidence correspondence table
 - **Additional checks** performed for cross-section consistency, duplicate references, and qualitative claims

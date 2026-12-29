@@ -31,10 +31,10 @@ RIPHAMMER vs THUNDER vs Standard NMF vs PCA。
 シミュレーションデータでの TAD 構造復元能力の比較。
 
 - 上段: TAD boundary detection (Precision/Recall/F1), Contact structure correlation (box plot), Mixing proportion accuracy
-- 中段: chr10 の contact map 比較 (True vs RIPHAMMER vs THUNDER vs Std NMF)
+- 中段: chr10 の contact map 比較 (True vs RIPHAMMER vs Std NMF)
 - 下段: Insulation score profile の比較
 
-**メッセージ**: RIPHAMMER は TAD 境界検出 F1=0.79 で最高。THUNDER (F1=0.83) と同等だが、RIPHAMMER は 100kb 解像度で動作可能（THUNDER は 10Mb 限定）。
+**メッセージ**: RIPHAMMER は insulation スコア相関 r=0.95 で最高（Std NMF 0.86）。THUNDER は feature selection 後の W が疎すぎて contact map 復元に不適（insulation r=−0.11）。RIPHAMMER が比率推定とコンタクトマップ復元の両方を同時に達成できる唯一の手法。
 
 元プロット: `biological_discovery_comparison.png`
 
@@ -43,15 +43,15 @@ RIPHAMMER vs THUNDER vs Standard NMF vs PCA。
 実データ（scHi-C）からの pseudo-bulk 混合実験による精度検証。
 
 - **Fig4a** (`Fig4a_scHiC_gage_seq.png`): GAGE-seq (K=3, M=20)
-  - MAE=0.136, mean r=0.735
-  - 3セルタイプ (Excitatory/Inhibitory/Oligodendrocyte) 全てで正の相関
+  - MAE=0.057, mean r=0.978
+  - 3セルタイプ全てで高い相関 (Excitatory: 0.943, Inhibitory: 0.997, Oligo: 0.995)
 - **Fig4b** (`Fig4b_scHiC_droplet_merged.png`): Droplet Hi-C merged (K=5, M=20)
-  - MAE=0.117, mean r=0.515
+  - MAE=0.083, mean r=0.755
   - GL/GA/glia にマージした5カテゴリでの検証
 - **Fig4c** (`Fig4c_scHiC_combined.png`): 3条件の比較バープロット
   - GAGE-seq (K=3), Droplet Hi-C (K=20), Droplet Hi-C merged (K=5)
 
-**メッセージ**: 実データでも fraction recovery が機能する。K が小さいほど精度が高い（K=3: r=0.735 > K=5: r=0.515 > K=20: r=0.415）。
+**メッセージ**: 実データでも高い精度で fraction recovery。K が小さいほど精度が高い（K=3: r=0.978 > K=5: r=0.755 > K=20: r=0.724）。
 
 元プロット: `scHiC_validation_gage_seq.png`, `scHiC_validation_droplet_hic_merged.png`, `scHiC_validation_combined.png`
 
@@ -107,7 +107,7 @@ Aire 遺伝子座（chr10: 76.75-78.6Mb, 10kb 解像度）の詳細解析。
 ## 論文ストーリーの流れ
 
 1. **Fig1** (模式図): RIPHAMMER の手法概要
-2. **Fig2-3** (シミュレーション): 精度・TAD構造復元で既存手法を上回ることを定量的に示す。特に THUNDER との比較で **100kb 解像度での動作** を強調
+2. **Fig2-3** (シミュレーション): 精度・TAD構造復元で既存手法を上回ることを定量的に示す。THUNDER との比較で **距離バンド構造によるTAD復元の優位性** を強調（全手法同一100kb解像度で比較）
 3. **Fig4** (scHi-C): 実データでの精度検証。K/M 比の影響も議論
 4. **Fig5-6** (mTEC 本番): 生物学的発見。バルク Hi-C から細胞型特異的な TAD を抽出し、Aire 座位で mTEC 特異的なクロマチン構造を同定
 
