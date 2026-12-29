@@ -56,9 +56,44 @@ metrics = {
     'PCA': compute_metrics(true_frac, pred_pca),
 }
 
+def compute_pure_separation(H_full, K=4):
+    """Auto-compute pure separation via Hungarian matching: how many of K
+    pure samples have their matched cell type as the dominant component."""
+    from scipy.optimize import linear_sum_assignment
+    H_pure = H_full[:K, :]
+    row_sums = H_pure.sum(axis=1, keepdims=True)
+    row_sums[row_sums == 0] = 1
+    H_norm = H_pure / row_sums
+    row_ind, col_ind = linear_sum_assignment(-H_norm)
+    n_correct = sum(np.argmax(H_norm[r, :]) == c for r, c in zip(row_ind, col_ind))
+    return f"{n_correct}/{K}"
+
+# Load full H matrices for pure separation computation
+pred_riph_full = np.loadtxt('output/nmf_simulation_100000/H_nmf_k4.tsv')
+# RIPHAMMER H is (K, M=10), column-normalize
+riph_col = pred_riph_full / (pred_riph_full.sum(axis=0, keepdims=True) + 1e-10)
+pure_seps = {
+    'RIPHAMMER': compute_pure_separation(riph_col.T),
+    'THUNDER': compute_pure_separation(thunder_mat),
+}
+# StdNMF and PCA: reconstruct from comparison_results
+from sklearn.decomposition import NMF, PCA as PCAModel
+X = np.load('output/simulation_100000/X_bulk.npy')
+K = 4
+nmf = NMF(n_components=K, init='random', random_state=42, max_iter=500)
+W_std = nmf.fit_transform(np.maximum(X, 0))
+H_std = nmf.components_
+H_std_col = H_std / (H_std.sum(axis=0, keepdims=True) + 1e-10)
+pure_seps['Standard NMF'] = compute_pure_separation(H_std_col.T)
+
+pca = PCAModel(n_components=K)
+H_pca = pca.fit_transform(np.maximum(X, 0).T)  # (M, K)
+H_pca_pos = np.maximum(H_pca, 0)
+H_pca_norm = H_pca_pos / (H_pca_pos.sum(axis=1, keepdims=True) + 1e-10)
+pure_seps['PCA'] = compute_pure_separation(H_pca_norm)
+
 print("\n=== Final Comparison (full genome) ===")
 print(f"{'Method':<15} {'Pure Sep':>8} {'MAE':>8} {'RMSE':>8} {'Mean r':>8}")
-pure_seps = {'RIPHAMMER': '4/4', 'THUNDER': '4/4', 'Standard NMF': '2/4', 'PCA': '3/4'}
 for name, (mae, rmse, mr) in metrics.items():
     print(f"{name:<15} {pure_seps[name]:>8} {mae:>8.4f} {rmse:>8.4f} {mr:>8.3f}")
 
@@ -73,10 +108,10 @@ fig = plt.figure(figsize=(20, 12))
 gs = fig.add_gridspec(2, 4, hspace=0.35, wspace=0.3)
 
 methods_data = [
-    ('RIPHAMMER', pred_riphammer, '4/4', '#2196F3'),
-    ('THUNDER', pred_thunder, '4/4', '#FF9800'),
-    ('Standard NMF\n(ablation)', pred_stdnmf, '2/4', '#4CAF50'),
-    ('PCA\n(baseline)', pred_pca, '3/4', '#9C27B0'),
+    ('RIPHAMMER', pred_riphammer, pure_seps['RIPHAMMER'], '#2196F3'),
+    ('THUNDER', pred_thunder, pure_seps['THUNDER'], '#FF9800'),
+    ('Standard NMF\n(ablation)', pred_stdnmf, pure_seps['Standard NMF'], '#4CAF50'),
+    ('PCA\n(baseline)', pred_pca, pure_seps['PCA'], '#9C27B0'),
 ]
 ct_colors = ['#e74c3c', '#3498db', '#2ecc71', '#f39c12']
 ct_markers = ['o', 's', 'D', '^']

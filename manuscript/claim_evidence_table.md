@@ -28,3 +28,27 @@
 | 24 | Merged categories: Excitatory 9 types, Inhibitory 6, Astrocyte 1, Oligo 2, Other_glia 2 | Results §4, Methods | `data/scHiC/droplet_hic_merged/merge_map.json` | `cat merge_map.json` |
 | 25 | 15 samples in mTEC analysis | Results §5, Methods | `output/nmf_100000/cells.tsv` | `wc -l` |
 | 26 | RIPHAMMER per-scenario MAE range 0.018-0.025 | Results §2 | comparison_results_final.npz per-scenario computation | script needed |
+| 27 | Eval B: RIPHAMMER MAE=0.063, THUNDER MAE=0.064 (comparable) | Results §2 | `output/additional_experiments/thunder_unified/summary.csv` row eval=B | `grep '^B,' summary.csv` |
+| 28 | Eval B: StdNMF MAE=0.121 (worst under common norm) | Results §2 | same file | same |
+| 29 | THUNDER H_pure condition number = 1.0, NNLS doesn't help | Results §2 | `src/thunder_unified_comparison.py` output | Eval A ≈ Eval C for THUNDER |
+| 30 | RIPHAMMER native W: median TAD F1=0.808, insul r=0.953 | Results §3 | `output/additional_experiments/thunder_unified/nnls_reconstruction.json` → A_RIPHAMMER_* | `np.median(d['A_RIPHAMMER_f1'])` |
+| 31 | RIPHAMMER+NNLS W: median F1=0.909, insul r=0.978 | Results §3 | same file → C_RIPHAMMER_NNLS_* | same approach |
+| 32 | StdNMF native/NNLS W: median F1=0.785, insul r≈0.79 (no improvement from NNLS) | Results §3 | same file → A_StdNMF_* and C_StdNMF_NNLS_* | same approach |
+| 33 | THUNDER+NNLS W: median F1=0.991, insul r=1.000 (best) | Results §3 | same file → C_THUNDER_NNLS_* | same approach |
+| 34 | Permutation test: all datasets p<0.01 for MAE | Results §4, Suppl | `output/additional_experiments/phase2_hungarian/permtest_*.json` | `python3 -I -c "import json; ..."` |
+| 35 | GAGE-seq permutation: obs r=0.978, null mean=0.228, p<0.0001 | Results §4, Suppl | `permtest_gage_seq_K3.json` | same |
+| 36 | Droplet merged K=5 permutation: obs r=0.755, null mean=0.279, p<0.0001 | Results §4, Suppl | `permtest_droplet_merged_K5.json` | same |
+| 37 | Droplet K=20 permutation: obs r=0.724, null mean=0.443, p=0.001 | Results §4, Suppl | `permtest_droplet_K20.json` | same |
+| 38 | StdNMF correlation not significant (p=0.057) | Results §2, Suppl | `permtest_simulation_StdNMF_K4.json` | same |
+| 39 | Reference-free (C): RIPHAMMER MAE=0.064 vs StdNMF MAE=0.112 at M=20,α=0.5 (p<0.0001) | Results §reffree, Suppl | `output/additional_experiments/phase3_reffree/results.csv` | `python3 -I -c "import pandas; df=pandas.read_csv(...); ..."` |
+| 40 | Reference-free: accuracy improves with M (MAE 0.136→0.069 from M=6→40) | Results §reffree, FigS20 | same CSV, group by M | same |
+| 41 | Band-wise L1 norm: MAE=0.082 vs raw=0.134 (39% improvement) | Results §ablation, FigS21 | same CSV, condition='ablation' | same |
+| 42 | Random-band norm same as global (MAE=0.131) → distance structure is essential | Results §ablation | same CSV, normalization='random_band' | same |
+| 43 | Coarse-band norm improves with finer grouping (coarse-10: MAE=0.074) | Results §ablation | same CSV, coarse_* rows | same |
+| 44 | Single-matrix ≡ multi-band mode (identical MAE=0.078, r=0.842) | Results §ablation, FigS23 | same CSV, condition='mode_comparison' | same |
+| 45 | Multi-band: 60% less memory (246 vs 611 MB), 25% faster (50 vs 67 s) | Results §ablation | same CSV, peak_memory_MB and elapsed_seconds columns | same |
+| 46 | Split-half GAGE-seq: insulation r median=0.955, TAD F1=0.759 | Results §split-half, FigS24 | `output/additional_experiments/phase5_splitcell/gage_seq/split_half_results.csv` | `python3 -I -c "import pandas; ..."` |
+| 47 | Split-half: 5 splits consistent (insul_r range 0.947-0.959) | Results §split-half | same CSV, group by split | same |
+| 48 | Split-half: raw contact_r=0.370 (low due to Poisson noise), insul robust | Results §split-half | same CSV | same |
+| 49 | Split-half Droplet merged K=5: insul_r=0.898, TAD F1=0.683 | Results §split-half, FigS25 | `output/additional_experiments/phase5_splitcell/droplet_merged/split_half_results.csv` | same |
+| 50 | Split-half K=3→K=5: graceful degradation (insul_r 0.955→0.898) | Results §split-half | both CSVs | same |

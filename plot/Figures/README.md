@@ -101,6 +101,15 @@ Aire 遺伝子座（chr10: 76.75-78.6Mb, 10kb 解像度）の詳細解析。
 | FigS14 | `FigS14_aire_all_components.png` | Aire 座位の全8コンポーネント contact maps |
 | FigS15 | `FigS15_brain_dev.png` | Brain developmental data (K=2, 100kb) — 参考 |
 | FigS16 | `FigS16_brain_loci.png` | Brain loci analysis (100kb) — 参考 |
+| FigS17 | `FigS17_permutation_tests.png` | Hungarian matching permutation test: 全6データセットの null distribution と観測値 |
+| FigS18 | `FigS18_thunder_unified.png` | THUNDER統一比較: 3つの評価モード (Native/Common norm/Common NNLS) での MAE 比較 |
+| FigS19 | `FigS19_nnls_reconstruction.png` | NNLS W再構成: TAD F1 と insulation r のboxplot (RIPHAMMER native/NNLS, StdNMF, THUNDER+NNLS) |
+| FigS20 | `FigS20_reffree_comparison.png` | Reference-free評価: 3条件 (A/B/C) + M×α依存性 |
+| FigS21 | `FigS21_ablation_normalization.png` | Ablation study: 8つの正規化戦略のMAE比較 |
+| FigS22 | `FigS22_sample_size_dependence.png` | サンプルサイズ依存性: M vs MAE/r (α別) |
+| FigS23 | `FigS23_mode_comparison.png` | Mode比較: single vs multiband（数学的等価性の確認） |
+| FigS24 | `FigS24_split_half_gage_seq.png` | Split-half検証 (GAGE-seq K=3): contact r, insulation r, TAD F1, mean map r |
+| FigS25 | `FigS25_split_half_droplet_merged.png` | Split-half検証 (Droplet merged K=5): contact r, insulation r, TAD F1, mean map r |
 
 ---
 
