@@ -9,7 +9,8 @@ RIPHAMMER (Multi-band NMF for Hi-C deconvolution) の検証実験リポジトリ
 |---|---|---|
 | シミュレーション | RIPHAMMER vs THUNDER vs Standard NMF の比較 | 完了 (`plot/` に19枚) |
 | scHi-C pseudo-bulk | 実データでの RIPHAMMER 精度検証 | 完了 (3条件) |
-| mTEC 本番 | 生物学的発見 (ground truth なし) | 未着手 |
+| mTEC 本番 | 生物学的発見 (ground truth なし) | 完了 (K=8, M=15, 100/25/10kb) |
+| 論文執筆 | Genome Biology Research 投稿 | 進行中 (`manuscript/riphammer_draft.md`) |
 
 ## scHi-C Pseudo-bulk Validation
 

@@ -45,7 +45,7 @@ Multi-band NMF の Python 実装。別リポジトリ `../RIPHAMMER`（`chiba-ai
 | mTEC | 1 | GSE180937（SRA fastq → nf-core/hic → mcool） |
 
 常染色体のみ（chr1–19）。性染色体は十字アーティファクトの原因となるため除外。
-Brain (Bonev 2017, 3サンプル) は K=M=3 で trivial なため drop。
+Brain (Bonev 2017, 3サンプル) は outgroup として含める (計 M=15)。
 
 ### scHi-C（pseudo-bulk validation 用）
 
@@ -63,7 +63,8 @@ Brain (Bonev 2017, 3サンプル) は K=M=3 で trivial なため drop。
 
 1. **シミュレーション** (完了): RIPHAMMER vs THUNDER vs Standard NMF, K=4, 100kb
 2. **scHi-C pseudo-bulk** (完了): scHi-C からセルタイプ別 pseudo-bulk → 既知比率で混合 (Dirichlet, M=20) → RIPHAMMER → 真の比率との MAE/Pearson r で評価。GAGE-seq (K=3, r=0.735), Droplet Hi-C (K=20, r=0.415), Droplet Hi-C merged (K=5, r=0.515)
-3. **mTEC 本番** (未着手): Thymocyte 11 + mTEC 1 = M=12 で RIPHAMMER 実行、生物学的発見
+3. **mTEC 本番** (完了): Thymocyte 11 + mTEC 1 + Brain 3 = M=15 で K=8 deconvolution。Contact maps (100/25/10kb)、Aire 座位解析
+4. **論文執筆** (進行中): `manuscript/riphammer_draft.md` (.docx も生成済み)
 
 THUNDER との比較は解像度の差で行う: THUNDER は Tucker 分解 (bins×bins×samples テンソル) のため 100kb (~27,000 bins) では計算コスト的に非現実的。論文ベンチマークも 10Mb のみ。
 
