@@ -1,0 +1,14 @@
+AIRE-experiments2 commit: f3a46e02ea8ae41ba7237a968684855dab247301
+RIPHAMMER commit: 871e040390dcb0075d0d67ab95892cd365b2eddd
+RIPHAMMER branch: feat/single-matrix-and-h-norm
+RIPHAMMER version: 0.1.0
+Python: 3.11.5
+numpy: 1.26.4
+scipy: 1.17.1
+scikit-learn: 1.9.1
+pandas: 2.2.2
+matplotlib: 3.11.2
+R: 4.5.3
+NMF: 0.28
+thundeR: 0.0.6
+Date: 2026-12-30

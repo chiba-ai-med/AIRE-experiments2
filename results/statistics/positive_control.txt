@@ -1,0 +1,12 @@
+=== Positive Control: X = W @ H recovery ===
+X shape: (1000, 20), K=4, block-structured W
+
+RIPHAMMER: MAE=0.016372, r=0.999504
+  PASS (MAE < 0.05)
+
+StdNMF: MAE=0.029193, r=0.997451
+  PASS (MAE < 0.05)
+
+Reconstruction MSE: RIPHAMMER=4.44e-02, StdNMF=7.72e-08
+
+Verdict: ALL PASS

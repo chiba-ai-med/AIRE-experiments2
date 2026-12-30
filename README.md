@@ -129,6 +129,33 @@ RIPHAMMER vs THUNDER vs Standard NMF を K=4, 100kb 解像度で比較。
 - Thymocyte bulk Hi-C: 11 サンプル (`data/4dn_thymocyte/`)
 - 合計 M=12 サンプルで RIPHAMMER を実行予定
 
+## 追加実験 (Round 1 + Round 2)
+
+査読対応の追加実験。結果は `results/` と `plot/round2/` に保存。
+詳細は `manuscript/additional_experiments_report_ja.md` を参照。
+
+### Round 1 (5項目、完了)
+
+1. **Permutation test** — Hungarian matching の有意性検証
+2. **THUNDER 条件統一** — 3評価モード (Native/Common norm/Common NNLS)
+3. **Reference-free 比較** — M=6-40 × α=0.5-5.0 × 10反復
+4. **Band-wise L1 ablation** — 8種の正規化戦略比較
+5. **Split-half contact map recovery** — Poisson splitting による再現性検証
+
+### Round 2 (7項目、一部実行中)
+
+| # | 実験 | 結果ファイル | 状態 |
+|---|---|---|---|
+| §1 | Reference-free RIPHAMMER vs THUNDER vs StdNMF (M=6-80) | `results/reference_free/` | 完了 |
+| §2 | 純粋サンプルなし contact map 復元 | `results/contact_reconstruction/` | 完了 |
+| §3 | 独立細胞群分割 (プレートベース) | `results/cell_split/` | 完了 |
+| §4 | バンド幅最適化 (linear/log/equal-count) | `results/band_width/` | 完了 |
+| §5 | バンド正規化の機構解析 (距離レンジNMF/LOBO) | `results/band_mechanism/` | 完了 |
+| §6 | 計算ベンチマーク (THUNDER 含む) | `results/scalability/` | 完了 |
+| §7 | 統計監査 (Wilcoxon p値修正) | `results/statistics/` | 完了 |
+
+プロット: `plot/round2/` に9枚。
+
 ## 技術メモ
 
 - **numpy==1.26.4 に固定**: h5py, pandas, numexpr が numpy 1.x でビルドされているため numpy 2.x 不可

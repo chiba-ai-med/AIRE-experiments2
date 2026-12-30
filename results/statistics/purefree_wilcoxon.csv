@@ -1,0 +1,4 @@
+comparison,metric,n_pairs,riphammer_mean,stdnmf_mean,wilcoxon_p,min_possible_p
+RIPHAMMER_vs_StdNMF_purefree,insul_r,5,0.9898107474051783,0.9772235496649179,0.3125,0.0625
+RIPHAMMER_vs_StdNMF_purefree,tad_f1,5,0.9320168979730206,0.9134357436018234,0.3125,0.0625
+RIPHAMMER_vs_StdNMF_purefree,contact_r,5,0.9980316424886679,0.9950661125491219,0.3125,0.0625

@@ -52,3 +52,13 @@
 | 48 | Split-half: raw contact_r=0.370 (low due to Poisson noise), insul robust | Results §split-half | same CSV | same |
 | 49 | Split-half Droplet merged K=5: insul_r=0.898, TAD F1=0.683 | Results §split-half, FigS25 | `output/additional_experiments/phase5_splitcell/droplet_merged/split_half_results.csv` | same |
 | 50 | Split-half K=3→K=5: graceful degradation (insul_r 0.955→0.898) | Results §split-half | both CSVs | same |
+| 51 | Reference-free RIPHAMMER vs StdNMF: M≥20 p<0.01 | Round2 §1, Suppl | `results/reference_free/reffree_comparison.csv` | `python3 -I src/round2_statistics.py` |
+| 52 | Pure-free reconstruction: RIPHAMMER insul_r=0.990 ≥ with-pure 0.978 | Round2 §2 | `results/contact_reconstruction/purefree_reconstruction.csv` | `cat` |
+| 53 | Cell-level split: Group B independent insul_r=0.996, TAD F1=0.961 | Round2 §3 | `results/cell_split/cell_split_gage_seq.csv` | `cat` |
+| 54 | Band width: all band methods > StdNMF (MAE 0.073-0.087 vs 0.114) | Round2 §4 | `results/band_width/bandwidth_summary.csv` | `cat` |
+| 55 | LOBO: MAE variation <1% when any band removed | Round2 §5 | `results/band_mechanism/leave_one_band_out.csv` | `cat` |
+| 56 | Distance-range: improvement 22%→61% from near to all | Round2 §5 | `results/band_mechanism/distance_range_nmf.csv` | `cat` |
+| 57 | Objective contribution: signal varies 4 orders of magnitude by distance | Round2 §5 | `results/band_mechanism/objective_contribution_by_band.csv` | `cat` |
+| 58 | THUNDER 63-77× slower than RIPHAMMER (5187s vs 67s at 19chr) | Round2 §6 | `results/scalability/benchmark_results.csv` | `grep THUNDER` |
+| 59 | RIPHAMMER multiband: 60% less memory (246MB vs 611MB) | Round2 §6 | same | `grep multi` |
+| 60 | Wilcoxon minimum p with n=10: 0.001953 (not <0.001) | Round2 §7.1 | `results/statistics/reffree_wilcoxon.csv` | `cat` |

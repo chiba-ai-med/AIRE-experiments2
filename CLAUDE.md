@@ -115,6 +115,25 @@ Snakemake 駆動。スタイルは AIRE-experiments を踏襲:
 - **Droplet Hi-C barcode**: pairs = 16bp DNA のみ、メタデータ = lib:barcode 形式。`df["bc"]` 列を使用
 - **共有サーバー注意**: 大量データ処理時は RAM 使用量を監視すること
 
+## 追加実験 (査読対応)
+
+Round 1 (5項目) + Round 2 (7項目) の追加検証を実施。結果ファイル:
+
+```
+results/
+  reference_free/          # §1: RIPHAMMER vs StdNMF (M=6-80, skip-thunder)
+  reference_free_thunder/  # §1: THUNDER 分 (M=20のみ)
+  contact_reconstruction/  # §2: 純粋サンプルなし復元
+  cell_split/              # §3: 独立細胞群分割
+  band_width/              # §4: バンド幅最適化
+  band_mechanism/          # §5: 距離レンジNMF, 目的関数寄与, LOBO
+  scalability/             # §6: 計算ベンチマーク
+  statistics/              # §7: Wilcoxon検定
+  environment.txt          # 環境情報
+plot/round2/               # 追加実験プロット (9枚)
+manuscript/                # レポート (日本語・英語)
+```
+
 ## Migration from AIRE-experiments
 
 AIRE-experiments から引き継ぐもの:
