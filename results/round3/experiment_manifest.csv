@@ -1,0 +1,4 @@
+seed_type,seeds,purpose,notes
+development,"0,1000,2000,3000,4000","Algorithm development and hyperparameter tuning",Used for all screening experiments
+validation,"5000,6000,7000,8000,9000","Validation of selected methods",Used to confirm screening results
+final_test,"10000,11000,12000,13000,14000,15000,16000,17000,18000,19000","Final evaluation",Never used during development. 10 repeats.

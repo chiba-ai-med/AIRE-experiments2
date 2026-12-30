@@ -1,0 +1,12 @@
+Round 3: Algorithm Development
+Date: 2026-12-30
+RIPHAMMER: commit 871e040 (branch feat/single-matrix-and-h-norm)
+Python: 3.11.5
+numpy: 1.26.4
+scipy: 1.17.1
+scikit-learn: 1.6.0
+R: 4.5.3
+NMF: 0.28
+thundeR: 0.0.6
+Simulation: 4dn_thymocyte, 100kb, 19 autosomes, 1232364 features
+Pure types: CD4_SP, DN, DP, Treg_GFP (K=4)

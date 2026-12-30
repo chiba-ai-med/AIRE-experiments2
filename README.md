@@ -129,10 +129,9 @@ RIPHAMMER vs THUNDER vs Standard NMF を K=4, 100kb 解像度で比較。
 - Thymocyte bulk Hi-C: 11 サンプル (`data/4dn_thymocyte/`)
 - 合計 M=12 サンプルで RIPHAMMER を実行予定
 
-## 追加実験 (Round 1 + Round 2)
+## 追加実験 (Round 1 + Round 2 + Round 3)
 
-査読対応の追加実験。結果は `results/` と `plot/round2/` に保存。
-詳細は `manuscript/additional_experiments_report_ja.md` を参照。
+査読対応の追加実験。結果は `results/` と `plot/` に保存。
 
 ### Round 1 (5項目、完了)
 
@@ -142,7 +141,9 @@ RIPHAMMER vs THUNDER vs Standard NMF を K=4, 100kb 解像度で比較。
 4. **Band-wise L1 ablation** — 8種の正規化戦略比較
 5. **Split-half contact map recovery** — Poisson splitting による再現性検証
 
-### Round 2 (7項目、一部実行中)
+詳細は `manuscript/additional_experiments_report_ja.md` を参照。
+
+### Round 2 (7項目、完了)
 
 | # | 実験 | 結果ファイル | 状態 |
 |---|---|---|---|
@@ -155,6 +156,27 @@ RIPHAMMER vs THUNDER vs Standard NMF を K=4, 100kb 解像度で比較。
 | §7 | 統計監査 (Wilcoxon p値修正) | `results/statistics/` | 完了 |
 
 プロット: `plot/round2/` に9枚。
+
+### Round 3: アルゴリズム改良開発 (完了)
+
+THUNDERの性能（MAE=0.033）を超えるためのアルゴリズム改良を体系的に探索。
+5カテゴリ×50以上の手法バリアントを実装・テスト。
+
+**主要結果 (全ゲノム検証, 1.2M features, 5 repeats):**
+
+| Method | MAE (mean±std) | Time(s) |
+|---|---|---|
+| THUNDER_R | 0.036±0.008 | 1323 |
+| **FS_ent+KL_30%** | **0.040±0.014** | **85** |
+| FS_ent+KL_15% | 0.047±0.015 | 76 |
+| RIPHAMMER (現行) | 0.081±0.007 | 59 |
+
+- Entropy-based feature selection + KL NMF が THUNDER に肉薄（MAE差0.004）しつつ15.6倍高速
+- RIPHAMMERからの改善は51%
+- Shared-specific, Adaptive weights, Anchor(noiseless以外) は効果なし
+
+詳細は `manuscript/algorithm_development_round3_ja.md` を参照。
+コード: `src/experimental/`, 結果: `results/round3/`, プロット: `plot/round3/`
 
 ## 技術メモ
 
