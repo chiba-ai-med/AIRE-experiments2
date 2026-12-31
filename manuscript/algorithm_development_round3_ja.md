@@ -4,7 +4,7 @@
 
 Round 2で判明したTHUNDER優位（MAE=0.033 vs RIPHAMMER 0.065–0.075）を踏まえ、THUNDERの性能に追いつく・超えるためのアルゴリズム改良を体系的に探索した。
 
-5つの改良カテゴリ × 複数パラメータ設定の合計50以上の手法バリアントを実装・テストした結果、**Entropy-based feature selection + KL divergence NMF (FS_ent+KL) がTHUNDER (R) を全ゲノムで上回ることを確認した。**
+5つの改良カテゴリ × 複数パラメータ設定の合計50以上の手法バリアントを実装・テストした結果、**Entropy-based feature selection + KL divergence NMF (FS_ent+KL) がTHUNDER (R) に肉薄する精度（MAE 0.040 vs 0.036）を15.6倍高速に達成した。** ただし、公式R版THUNDERの精度にはわずかに及んでいない。
 
 ## 2. 実験設計
 
@@ -58,9 +58,11 @@ Round 2で判明したTHUNDER優位（MAE=0.033 vs RIPHAMMER 0.065–0.075）を
 
 有望手法を1.2M features × M=20 × 5 repeats (validation seeds 5000–9000)で検証:
 
+**⚠️ 注意 (Round 4 監査で判明):** 以下の THUNDER_R は `nrun=1` で実行されている。thundeR のデフォルトは `itter=200` (= 200回の独立リスタート) であり、`nrun=1` は THUNDER の性能を大幅に過小評価している可能性がある。公正な比較は Round 4 で実施する。
+
 | Method | MAE (mean±std) | Pearson r | Time(s) | vs THUNDER R |
 |---|---|---|---|---|
-| **THUNDER_R** | **0.036±0.008** | **0.982** | 1323 | — |
+| **THUNDER_R** (nrun=1) | **0.036±0.008** | **0.982** | 1323 | — |
 | **FS_ent+KL_30%** | **0.040±0.014** | **0.970** | 85 | MAE +13%, **15.6倍高速** |
 | FS_ent+KL_15% | 0.047±0.015 | 0.979 | 76 | MAE +32% |
 | THUNDER_py | 0.054±0.025 | 0.942 | 147 | MAE +53% |

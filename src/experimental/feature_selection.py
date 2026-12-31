@@ -18,11 +18,13 @@ def entropy_specificity(W, H=None):
     K = A.shape[1]
     eps = 1e-20
     row_sums = A.sum(axis=1, keepdims=True)
+    zero_rows = (row_sums.ravel() == 0)
     row_sums[row_sums == 0] = 1.0
     P = A / row_sums
     # Kim & Park: entropy = sum(p * log2(p)), which is <= 0
     entropy = np.sum(P * np.log2(P + eps), axis=1)  # negative
     scores = 1.0 + entropy / np.log2(K)
+    scores[zero_rows] = 0.0
     return np.clip(scores, 0, 1)
 
 
@@ -47,15 +49,15 @@ def gini_coefficient(W, H=None):
     """FS4: Gini coefficient across components for each feature."""
     A = _scale_adjusted_W(W, H)
     N, K = A.shape
-    gini = np.zeros(N)
-    for i in range(N):
-        sorted_vals = np.sort(A[i])
-        n = K
-        if sorted_vals.sum() == 0:
-            gini[i] = 0
-            continue
-        idx = np.arange(1, n + 1)
-        gini[i] = (2 * np.sum(idx * sorted_vals) / (n * sorted_vals.sum())) - (n + 1) / n
+    sorted_A = np.sort(A, axis=1)
+    row_sums = sorted_A.sum(axis=1)
+    idx = np.arange(1, K + 1)
+    weighted_sums = (sorted_A * idx[np.newaxis, :]).sum(axis=1)
+    gini = np.where(
+        row_sums == 0,
+        0.0,
+        (2 * weighted_sums / (K * row_sums)) - (K + 1) / K,
+    )
     return gini
 
 
@@ -107,7 +109,7 @@ def thunder_style_selection(W, feature_scores, distances, is_inter=None):
     if intra.sum() > 0:
         fs_intra = feature_scores[intra]
         med = np.median(fs_intra)
-        mad = np.median(np.abs(fs_intra - med))
+        mad = 1.4826 * np.median(np.abs(fs_intra - med))
         threshold = med + 3 * mad
         intra_sel = (fs_intra > threshold) | (np.round(fs_intra, 10) == 1)
         selected[intra] = intra_sel
@@ -116,11 +118,11 @@ def thunder_style_selection(W, feature_scores, distances, is_inter=None):
     if is_inter.sum() > 0:
         fs_inter = feature_scores[is_inter]
         mean_s = np.mean(fs_inter)
-        std_s = np.std(fs_inter)
+        std_s = np.std(fs_inter, ddof=1)
         W_inter = W[is_inter]
-        std_dev = np.std(W_inter, axis=1)
+        std_dev = np.std(W_inter, axis=1, ddof=1)
         mean_sd = np.mean(std_dev)
-        std_sd = np.std(std_dev)
+        std_sd = np.std(std_dev, ddof=1)
         inter_sel = (
             (fs_inter > mean_s + 3 * std_s) |
             (np.round(fs_inter, 10) == 1) |
@@ -173,7 +175,8 @@ def stability_based(X, distances, K, n_runs=5, seed=42, method="multiband",
 
 
 def select_features(scores, distances, top_fraction=0.15,
-                    scope="global", per_component_scores=None):
+                    scope="global", per_component_scores=None,
+                    eligible_mask=None):
     """Select top features based on scores.
 
     Parameters
@@ -186,9 +189,14 @@ def select_features(scores, distances, top_fraction=0.15,
         "per_band" : select top fraction per distance band
         "per_band_component" : per band × component selection
     per_component_scores : (N, K) for per_band_component scope
+    eligible_mask : (N,) boolean, pre-filter (e.g. from filter_low_count)
     """
     N = len(scores)
     selected = np.zeros(N, dtype=bool)
+
+    if eligible_mask is not None:
+        scores = scores.copy()
+        scores[~eligible_mask] = -np.inf
 
     if scope == "global":
         n_select = max(1, int(N * top_fraction))

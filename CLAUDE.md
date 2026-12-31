@@ -117,7 +117,7 @@ Snakemake 駆動。スタイルは AIRE-experiments を踏襲:
 
 ## 追加実験 (査読対応)
 
-Round 1 (5項目) + Round 2 (7項目) の追加検証を実施。結果ファイル:
+Round 1 (5項目) + Round 2 (7項目) + Round 3 (アルゴリズム改良) + Round 4 (THUNDER 公正比較) を実施。
 
 ```
 results/
@@ -129,10 +129,25 @@ results/
   band_mechanism/          # §5: 距離レンジNMF, 目的関数寄与, LOBO
   scalability/             # §6: 計算ベンチマーク
   statistics/              # §7: Wilcoxon検定
+  round3/                  # Round 3: アルゴリズム改良 (50+ variants)
+  round4/                  # Round 4: THUNDER 公正比較 + Final test
+    screening_chr19.csv    # 56 methods × 5 repeats (chr19)
+    thunder_exchange/      # Exchange experiments (10 methods × 5 repeats)
+    fullgenome/            # Full-genome validation (10 methods × 5 repeats)
+    finaltest/             # Final test (5 methods × 10 repeats, held-out seeds)
+    thunder_nrun_sweep.csv # nrun saturation curve
+    thunder_nrun_5seeds.csv
   environment.txt          # 環境情報
-plot/round2/               # 追加実験プロット (9枚)
+plot/round2/               # Round 2 プロット (9枚)
+plot/round3/               # Round 3 プロット
+plot/round4/               # Round 4 プロット (8枚: fig_a-h)
 manuscript/                # レポート (日本語・英語)
 ```
+
+### Round 4 最終結果
+
+ConsFS+KL (Consensus two-stage NMF, 5-run best, entropy FS 30%) が THUNDER Python を **有意に** 上回る (MAE=0.035 vs 0.054, p=0.003)。
+S4_bw5 (bandwidth=5, entropy FS 15%) は THUNDER と同等精度で **6倍高速** (31s vs 188s)。
 
 ## Migration from AIRE-experiments
 

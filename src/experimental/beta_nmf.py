@@ -41,7 +41,7 @@ class BetaMultibandNMF:
 
     def __init__(self, n_components=4, beta=1.0, max_iter=500,
                  random_state=42, normalize_h=True, normalize_bands=True,
-                 tol=1e-6):
+                 tol=1e-6, bandwidth=1):
         self.n_components = n_components
         self.beta = beta
         self.max_iter = max_iter
@@ -49,25 +49,28 @@ class BetaMultibandNMF:
         self.normalize_h = normalize_h
         self.normalize_bands = normalize_bands
         self.tol = tol
+        self.bandwidth = bandwidth
         self.W_bands_ = None
         self.H_ = None
         self.band_indices_ = None
         self.errors_ = []
 
-    def fit(self, X, distances, verbose=False):
+    def fit(self, X, distances, verbose=False, H_init=None, W_init=None):
         """Fit model.
 
         Parameters
         ----------
         X : (N, M) feature matrix
         distances : (N,) genomic distances
+        H_init : (K, M) optional initial H
+        W_init : (N, K) optional initial W (split into bands internally)
         """
         N, M = X.shape
         K = self.n_components
         eps = 1e-10
         beta = self.beta
 
-        band_indices = _group_by_distance(distances)
+        band_indices = _group_by_distance(distances, self.bandwidth)
 
         if self.normalize_bands:
             X_bands = _normalize_bands(X, band_indices)
@@ -75,11 +78,18 @@ class BetaMultibandNMF:
             X_bands = {d: X[idx].copy() for d, idx in band_indices.items()}
 
         rng = np.random.RandomState(self.random_state)
-        H = rng.rand(K, M).astype(np.float64) + eps
+        if H_init is not None:
+            H = H_init.copy().astype(np.float64)
+            H = np.maximum(H, eps)
+        else:
+            H = rng.rand(K, M).astype(np.float64) + eps
         W_bands = {}
         for d in sorted(band_indices.keys()):
             n_d = len(band_indices[d])
-            W_bands[d] = rng.rand(n_d, K).astype(np.float64) + eps
+            if W_init is not None:
+                W_bands[d] = np.maximum(W_init[band_indices[d]].copy().astype(np.float64), eps)
+            else:
+                W_bands[d] = rng.rand(n_d, K).astype(np.float64) + eps
 
         if self.normalize_h:
             _normalize_h_inplace(H)
@@ -192,12 +202,24 @@ class BetaMultibandNMF:
         return self.H_ / cs
 
 
-def _group_by_distance(distances):
+def _group_by_distance(distances, bandwidth=1):
+    if bandwidth <= 1:
+        band_indices = {}
+        for d in range(distances.max() + 1):
+            idx = np.where(distances == d)[0]
+            if len(idx) > 0:
+                band_indices[d] = idx
+        return band_indices
+    d_max = distances.max()
     band_indices = {}
-    for d in range(distances.max() + 1):
-        idx = np.where(distances == d)[0]
+    b = 0
+    while b * bandwidth <= d_max:
+        lo = b * bandwidth
+        hi = lo + bandwidth
+        idx = np.where((distances >= lo) & (distances < hi))[0]
         if len(idx) > 0:
-            band_indices[d] = idx
+            band_indices[b] = idx
+        b += 1
     return band_indices
 
 

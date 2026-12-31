@@ -23,13 +23,17 @@ class TwoStageNMF:
     Stage 3 (optional): Fix H, recover full W via NNLS.
     """
 
-    def __init__(self, n_components=4, beta=2.0, max_iter=500,
+    def __init__(self, n_components=4, beta=2.0, stage1_beta=None,
+                 stage2_beta=None, max_iter=500,
                  random_state=42, normalize_h=True, normalize_bands=True,
                  fs_method="entropy", fs_scope="per_band",
                  fs_fraction=0.15, fs_min_total=None,
-                 stage2_init="warm", stage2_renormalize=True):
+                 stage2_init="warm", stage2_renormalize=True,
+                 bandwidth=1):
         self.n_components = n_components
         self.beta = beta
+        self.stage1_beta = stage1_beta if stage1_beta is not None else beta
+        self.stage2_beta = stage2_beta if stage2_beta is not None else beta
         self.max_iter = max_iter
         self.random_state = random_state
         self.normalize_h = normalize_h
@@ -40,6 +44,7 @@ class TwoStageNMF:
         self.fs_min_total = fs_min_total
         self.stage2_init = stage2_init
         self.stage2_renormalize = stage2_renormalize
+        self.bandwidth = bandwidth
         self.W_bands_ = None
         self.H_ = None
         self.selected_features_ = None
@@ -55,11 +60,12 @@ class TwoStageNMF:
         if verbose:
             print("[Stage 1] Initial NMF...", flush=True)
         stage1 = BetaMultibandNMF(
-            n_components=K, beta=self.beta,
+            n_components=K, beta=self.stage1_beta,
             max_iter=min(200, self.max_iter),
             random_state=self.random_state,
             normalize_h=self.normalize_h,
             normalize_bands=self.normalize_bands,
+            bandwidth=self.bandwidth,
         )
         stage1.fit(X, distances, verbose=False)
         W1 = stage1.get_W_full()
@@ -119,18 +125,18 @@ class TwoStageNMF:
 
         stage2_seed = self.random_state + 1000
         stage2 = BetaMultibandNMF(
-            n_components=K, beta=self.beta,
+            n_components=K, beta=self.stage2_beta,
             max_iter=self.max_iter,
             random_state=stage2_seed,
             normalize_h=self.normalize_h,
             normalize_bands=self.normalize_bands if self.stage2_renormalize else False,
+            bandwidth=self.bandwidth,
         )
 
         if self.stage2_init == "warm":
-            stage2.fit(X_sel, dist_sel, verbose=False)
-            # Override initialization with stage1 results
-            # (re-fit from scratch but on selected features is simpler and avoids
-            # complex warm-start logic)
+            W1_sel = W1[selected]
+            stage2.fit(X_sel, dist_sel, verbose=False,
+                       H_init=H1, W_init=W1_sel)
         else:
             stage2.fit(X_sel, dist_sel, verbose=False)
 
@@ -295,14 +301,9 @@ class HybridNMF:
             normalize_h=self.normalize_h,
             normalize_bands=self.normalize_bands,
         )
-        model.fit(X_sel, dist_sel, verbose=verbose)
+        model.fit(X_sel, dist_sel, verbose=verbose, H_init=H_init)
 
-        # If anchor init, override the random init result
-        # (For proper anchor init we'd need to modify the model's initialization;
-        # here we do a simpler approach: fit twice, once with random, once starting
-        # from anchor H)
         if H_init is not None and self.init_method == "anchor":
-            # Refit with anchor-initialized H by using a custom fit
             model2 = BetaMultibandNMF(
                 n_components=K, beta=self.beta, max_iter=self.max_iter,
                 random_state=self.random_state + 500,
@@ -310,7 +311,6 @@ class HybridNMF:
                 normalize_bands=self.normalize_bands,
             )
             model2.fit(X_sel, dist_sel, verbose=False)
-            # Pick the one with lower final loss
             if model2.errors_ and model.errors_:
                 if model2.errors_[-1][1] < model.errors_[-1][1]:
                     model = model2

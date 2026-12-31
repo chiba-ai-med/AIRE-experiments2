@@ -29,10 +29,12 @@ def thunder_feature_score(W):
     K = W_abs.shape[1]
     eps = 1e-20
     row_sums = W_abs.sum(axis=1, keepdims=True)
+    zero_rows = (row_sums.ravel() == 0)
     row_sums[row_sums == 0] = 1.0
     P = W_abs / row_sums
-    entropy = np.sum(P * np.log2(P + eps), axis=1)  # negative values
+    entropy = np.sum(P * np.log2(P + eps), axis=1)
     scores = 1.0 + entropy / np.log2(K)
+    scores[zero_rows] = 0.0
     return np.clip(scores, 0.0, 1.0)
 
 
@@ -62,7 +64,7 @@ def thunder_select_features(W, is_intra, feature_scores=None):
     if intra_mask.sum() > 0:
         fs_intra = feature_scores[intra_mask]
         med = np.median(fs_intra)
-        mad = np.median(np.abs(fs_intra - med))
+        mad = 1.4826 * np.median(np.abs(fs_intra - med))
         threshold = med + 3 * mad
         intra_sel = (fs_intra > threshold) | (np.round(fs_intra, 10) == 1.0)
         selected[intra_mask] = intra_sel
@@ -72,12 +74,12 @@ def thunder_select_features(W, is_intra, feature_scores=None):
     if inter_mask.sum() > 0:
         fs_inter = feature_scores[inter_mask]
         W_inter = W[inter_mask]
-        std_dev = np.std(W_inter, axis=1)
+        std_dev = np.std(W_inter, axis=1, ddof=1)
 
         mean_s = np.mean(fs_inter)
-        std_s = np.std(fs_inter)
+        std_s = np.std(fs_inter, ddof=1)
         mean_sd = np.mean(std_dev)
-        std_sd = np.std(std_dev)
+        std_sd = np.std(std_dev, ddof=1)
 
         inter_sel = (
             (fs_inter > mean_s + 3 * std_s) |

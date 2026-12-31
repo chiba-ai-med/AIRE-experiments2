@@ -1,0 +1,9 @@
+Python: 3.11.5 (main, Sep 11 2023, 13:54:46) [GCC 11.2.0]
+numpy: 1.26.4
+scipy: 1.17.1
+sklearn: 1.9.1
+platform: Linux-5.15.0-208-generic-x86_64-with-glibc2.35
+riphammer: 0.1.0
+R: R version 4.5.3 (2026-03-11)
+NMF: 0.28
+thundeR: 0.0.6

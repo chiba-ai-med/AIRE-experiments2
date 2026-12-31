@@ -1,0 +1,15 @@
+Loading full-genome simulation data...
+  1232364 features, K=4, M=20
+
+============================================================
+Seed 10000 (1/10)
+============================================================
+/home/koki/anaconda3/lib/python3.11/site-packages/sklearn/decomposition/_nmf.py:1723: ConvergenceWarning: Maximum number of iterations 500 reached. Increase it to improve convergence.
+  warnings.warn(
+  StdNMF_Frob                        : MAE=0.14274 r=0.59501 (55.4s)
+  RIPHAMMER_orig                     : MAE=0.09071 r=0.74486 (56.4s)
+  FS_ent+KL_5pct                     : MAE=0.03170 r=0.96512 (21.8s)
+  FS_ent+KL_15pct                    : MAE=0.06599 r=0.85028 (31.5s)
+  FS_ent+KL_30pct                    : MAE=0.04528 r=0.94100 (46.9s)
+  S4_bw5_ent+KL_15pct                : MAE=0.03976 r=0.96701 (33.0s)
+  ConsFS+KL_5run                     : MAE=0.04329 r=0.98565 (225.1s)

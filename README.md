@@ -162,21 +162,30 @@ RIPHAMMER vs THUNDER vs Standard NMF を K=4, 100kb 解像度で比較。
 THUNDERの性能（MAE=0.033）を超えるためのアルゴリズム改良を体系的に探索。
 5カテゴリ×50以上の手法バリアントを実装・テスト。
 
-**主要結果 (全ゲノム検証, 1.2M features, 5 repeats):**
-
-| Method | MAE (mean±std) | Time(s) |
-|---|---|---|
-| THUNDER_R | 0.036±0.008 | 1323 |
-| **FS_ent+KL_30%** | **0.040±0.014** | **85** |
-| FS_ent+KL_15% | 0.047±0.015 | 76 |
-| RIPHAMMER (現行) | 0.081±0.007 | 59 |
-
-- Entropy-based feature selection + KL NMF が THUNDER に肉薄（MAE差0.004）しつつ15.6倍高速
-- RIPHAMMERからの改善は51%
-- Shared-specific, Adaptive weights, Anchor(noiseless以外) は効果なし
-
 詳細は `manuscript/algorithm_development_round3_ja.md` を参照。
 コード: `src/experimental/`, 結果: `results/round3/`, プロット: `plot/round3/`
+
+### Round 4: THUNDER 公正比較 + Final test (完了)
+
+Round 3 での THUNDER 比較が不公正 (nrun=1 で200回リスタートを無効化) であったことを修正。
+THUNDER ソースコード監査 → chr19 スクリーニング → Exchange experiments → 全ゲノム検証 → Final test の6段階で実施。
+
+**Final test 結果 (held-out seeds 10000-19000, 1.2M features, 10 repeats):**
+
+| Rank | Method | MAE (mean±std) | r | Time(s) | p vs THUNDER |
+|---|---|---|---|---|---|
+| 1 | **ConsFS+KL (5-run best, 30%)** | **0.035±0.007** | **0.994** | 218 | **p=0.003** |
+| 2 | S4_bw5 (ent+KL, 15%) | 0.054±0.018 | 0.985 | 31 | p=0.942 |
+| 3 | THUNDER Python | 0.054±0.019 | 0.959 | 188 | — |
+| 4 | RIPHAMMER baseline | 0.075±0.019 | 0.891 | 51 | — |
+| 5 | StdNMF | 0.127±0.031 | 0.727 | 43 | — |
+
+- **ConsFS+KL が THUNDER を有意に上回る (paired t-test, p=0.003)**
+- S4_bw5 は THUNDER と同等精度で **6倍高速** (31s vs 188s)
+- chr19 単染色体では THUNDER R (nrun=10) が優位だが、全ゲノムでは multi-band 構造の優位性が発現
+
+詳細は `manuscript/algorithm_development_round4_ja.md` を参照。
+コード: `src/round4_*.py`, 結果: `results/round4/`, プロット: `plot/round4/`
 
 ## 技術メモ
 
