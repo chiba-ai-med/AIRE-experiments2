@@ -174,18 +174,25 @@ THUNDER ソースコード監査 → chr19 スクリーニング → Exchange ex
 
 | Rank | Method | MAE (mean±std) | r | Time(s) | p vs THUNDER |
 |---|---|---|---|---|---|
-| 1 | **ConsFS+KL (5-run best, 30%)** | **0.035±0.007** | **0.994** | 218 | **p=0.003** |
-| 2 | S4_bw5 (ent+KL, 15%) | 0.054±0.018 | 0.985 | 31 | p=0.942 |
-| 3 | THUNDER Python | 0.054±0.019 | 0.959 | 188 | — |
-| 4 | RIPHAMMER baseline | 0.075±0.019 | 0.891 | 51 | — |
-| 5 | StdNMF | 0.127±0.031 | 0.727 | 43 | — |
+| 1 | **ConsFS+KL (5-run best, 30%)** | **0.035±0.007** | **0.994** | 230 | **p=0.003** |
+| 2 | FS_ent+KL (30%) | 0.038±0.017 | 0.987 | 46 | p=0.08 |
+| 3 | S4_bw5 (ent+KL, 15%) | 0.054±0.018 | 0.985 | 30 | p=0.94 |
+| 4 | THUNDER Python | 0.054±0.019 | 0.959 | 196 | — |
+| 5 | RIPHAMMER baseline | 0.075±0.019 | 0.891 | 50 | p=0.04* |
+| 6 | StdNMF | 0.129±0.013 | 0.620 | 44 | p=0.000*** |
 
-- **ConsFS+KL が THUNDER を有意に上回る (paired t-test, p=0.003)**
-- S4_bw5 は THUNDER と同等精度で **6倍高速** (31s vs 188s)
-- chr19 単染色体では THUNDER R (nrun=10) が優位だが、全ゲノムでは multi-band 構造の優位性が発現
+- **ConsFS+KL が THUNDER を有意に上回る (paired t-test, p=0.003, Wilcoxon p=0.004)**
+- **FS_ent+KL_30%** は単一実行で最も高精度 (p=0.08, 7/10 wins)
+- S4_bw5 は THUNDER と同等精度で **6.5倍高速** (30s vs 196s)
+- Validation では S4_bw5 が有意 (p=0.028) だが held-out seeds では有意でない — validation がやや楽観的
 
-詳細は `manuscript/algorithm_development_round4_ja.md` を参照。
-コード: `src/round4_*.py`, 結果: `results/round4/`, プロット: `plot/round4/`
+**追加実験:**
+- Ablation study (全ゲノム): 特徴量選択と Frob→KL 2段階が最大の寄与
+- Noise robustness (chr19): 高精度手法ほどノイズに弱い accuracy-robustness tradeoff
+- THUNDER exchange experiments: Frob→KL 2段階構造が主要改善、distance-band は追加効果
+
+詳細レポート: `results/round4/ROUND4_REPORT.md`
+コード: `src/round4_*.py`, 結果: `results/round4/`, プロット: `plot/round4/` (7枚)
 
 ## 技術メモ
 

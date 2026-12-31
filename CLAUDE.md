@@ -131,23 +131,33 @@ results/
   statistics/              # §7: Wilcoxon検定
   round3/                  # Round 3: アルゴリズム改良 (50+ variants)
   round4/                  # Round 4: THUNDER 公正比較 + Final test
-    screening_chr19.csv    # 56 methods × 5 repeats (chr19)
+    screening_v2/          # 56 methods × 5 repeats (chr19) + THUNDER R benchmark
     thunder_exchange/      # Exchange experiments (10 methods × 5 repeats)
     fullgenome/            # Full-genome validation (10 methods × 5 repeats)
-    finaltest/             # Final test (5 methods × 10 repeats, held-out seeds)
-    thunder_nrun_sweep.csv # nrun saturation curve
-    thunder_nrun_5seeds.csv
+    final_test/            # Final test (8 methods × 10 seeds, held-out 10000-19000)
+    ablation/              # Ablation study (12 configs × 5 seeds, full genome)
+    robustness/            # Noise robustness (5 methods × 5 noise levels × 5 seeds, chr19)
+    thunder_audit/         # THUNDER R source code audit
+    ROUND4_REPORT.md       # Comprehensive report
   environment.txt          # 環境情報
 plot/round2/               # Round 2 プロット (9枚)
 plot/round3/               # Round 3 プロット
-plot/round4/               # Round 4 プロット (8枚: fig_a-h)
+plot/round4/               # Round 4 プロット (7枚: comparison, fraction, exchange, efficiency, final_test, ablation, robustness)
 manuscript/                # レポート (日本語・英語)
 ```
 
 ### Round 4 最終結果
 
-ConsFS+KL (Consensus two-stage NMF, 5-run best, entropy FS 30%) が THUNDER Python を **有意に** 上回る (MAE=0.035 vs 0.054, p=0.003)。
-S4_bw5 (bandwidth=5, entropy FS 15%) は THUNDER と同等精度で **6倍高速** (31s vs 188s)。
+Final test (held-out seeds 10000-19000, 1.2M features, 10 repeats):
+
+| Method | MAE | p vs THUNDER |
+|--------|-----|-------------|
+| ConsFS+KL (5-run best, 30%) | **0.035±0.007** | **p=0.003** |
+| FS_ent+KL (30%) | 0.038±0.017 | p=0.08 |
+| THUNDER Python | 0.054±0.019 | (ref) |
+
+ConsFS+KL が THUNDER を 35% 上回り有意 (p=0.003)。FS_ent+KL_30% は単一実行で最高精度。
+Ablation: 特徴量選択 + Frob→KL 2段階が主要寄与。Noise robustness: 高精度手法ほどノイズに弱い。
 
 ## Migration from AIRE-experiments
 

@@ -1,0 +1,39 @@
+Loaded: 1232364 features, K=4
+
+Seed 5000
+  THUNDER R nrun=1...
+    MAE=0.04227 r=0.99170 (1275.4s)
+  THUNDER R nrun=5...
+    MAE=0.04091 r=0.99406 (3500.5s)
+
+Seed 6000
+  THUNDER R nrun=1...
+    MAE=0.03985 r=0.97758 (1090.8s)
+  THUNDER R nrun=5...
+    MAE=0.03339 r=0.99210 (2739.3s)
+
+Seed 7000
+  THUNDER R nrun=1...
+    MAE=0.04549 r=0.98747 (1098.4s)
+  THUNDER R nrun=5...
+    MAE=0.02567 r=0.99422 (3391.5s)
+
+Seed 8000
+  THUNDER R nrun=1...
+    MAE=0.03042 r=0.99721 (939.9s)
+  THUNDER R nrun=5...
+    MAE=0.03419 r=0.99746 (3397.1s)
+
+Seed 9000
+  THUNDER R nrun=1...
+    MAE=0.03963 r=0.98473 (1057.3s)
+  THUNDER R nrun=5...
+    MAE=0.02062 r=0.99656 (2707.8s)
+
+Saved 10 rows to results/round4/thunder_r_fullgenome/thunder_r_fullgenome.csv
+
+Summary:
+                 MAE_mean   MAE_std    time_mean
+method                                          
+THUNDER_R_nrun5  0.030957  0.007910  3147.226582
+THUNDER_R_nrun1  0.039533  0.005615  1092.349296

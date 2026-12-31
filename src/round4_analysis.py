@@ -25,12 +25,16 @@ def load_results(results_dir):
         "thunder_r": os.path.join(results_dir, "screening_v2", "thunder_r_benchmark_chr19.csv"),
         "exchange": os.path.join(results_dir, "thunder_exchange", "exchange_chr19.csv"),
         "fullgenome": os.path.join(results_dir, "fullgenome", "fullgenome_validation.csv"),
+        "final_test": os.path.join(results_dir, "final_test", "final_test.csv"),
+        "ablation": os.path.join(results_dir, "ablation", "ablation.csv"),
+        "robustness": os.path.join(results_dir, "robustness", "robustness.csv"),
     }
     for name, path in paths.items():
         if os.path.exists(path):
             dfs[name] = pd.read_csv(path)
+            idx_col = "seed" if "seed" in dfs[name].columns else "repeat"
             print(f"  {name}: {len(dfs[name])} rows, "
-                  f"{dfs[name]['repeat'].nunique()} repeats")
+                  f"{dfs[name][idx_col].nunique()} {idx_col}s")
         else:
             print(f"  {name}: NOT FOUND ({path})")
     return dfs
@@ -65,13 +69,14 @@ def summarize(df, title=""):
 
 
 def paired_tests(df, ref_method, test_methods):
-    ref = df[df["method"] == ref_method].set_index("repeat")["MAE"]
+    idx_col = "seed" if "seed" in df.columns else "repeat"
+    ref = df[df["method"] == ref_method].set_index(idx_col)["MAE"]
     if len(ref) < 3:
         print(f"  {ref_method}: only {len(ref)} repeats, skipping tests")
         return
     print(f"\nPaired t-tests vs {ref_method} (MAE={ref.mean():.4f}±{ref.std():.4f}):")
     for name in test_methods:
-        test = df[df["method"] == name].set_index("repeat")["MAE"]
+        test = df[df["method"] == name].set_index(idx_col)["MAE"]
         common = ref.index.intersection(test.index)
         if len(common) < 3:
             continue
@@ -119,21 +124,41 @@ def main():
         top = list(s.head(10).index)
         paired_tests(dfs["fullgenome"], "THUNDER_py_fixed", top)
 
+    if "final_test" in dfs:
+        s = summarize(dfs["final_test"], "FINAL TEST (held-out seeds 10000-19000)")
+        top = list(s.head(10).index)
+        paired_tests(dfs["final_test"], "THUNDER_py", top)
+
+    if "ablation" in dfs:
+        summarize(dfs["ablation"], "ABLATION STUDY (full genome)")
+
+    if "robustness" in dfs:
+        df = dfs["robustness"]
+        for nl in sorted(df["noise_level"].unique()):
+            sub = df[df["noise_level"] == nl]
+            summarize(sub, f"NOISE ROBUSTNESS — {nl*100:.0f}% noise (chr19)")
+
     print("\n" + "=" * 80)
     print(" ROUND 4 CONCLUSION")
     print("=" * 80)
     if "fullgenome" in dfs:
         df = dfs["fullgenome"]
-        methods_complete = df.groupby("method").size()
-        complete = methods_complete[methods_complete >= 3].index.tolist()
-        if complete:
-            best = df[df["method"].isin(complete)].groupby("method")["MAE"].mean().idxmin()
-            best_mae = df[df["method"] == best]["MAE"].mean()
-            print(f"\n  Best method: {best} (MAE={best_mae:.4f})")
-            if "THUNDER_py_fixed" in complete:
-                thd = df[df["method"] == "THUNDER_py_fixed"]["MAE"].mean()
-                improv = (1 - best_mae / thd) * 100
-                print(f"  vs THUNDER Python: {improv:+.1f}% improvement")
+        best = df.groupby("method")["MAE"].mean().idxmin()
+        best_mae = df[df["method"] == best]["MAE"].mean()
+        print(f"\n  Validation best: {best} (MAE={best_mae:.4f})")
+        if "THUNDER_py_fixed" in df["method"].values:
+            thd = df[df["method"] == "THUNDER_py_fixed"]["MAE"].mean()
+            improv = (1 - best_mae / thd) * 100
+            print(f"  vs THUNDER Python: {improv:+.1f}% improvement")
+    if "final_test" in dfs:
+        df = dfs["final_test"]
+        best = df.groupby("method")["MAE"].mean().idxmin()
+        best_mae = df[df["method"] == best]["MAE"].mean()
+        print(f"\n  Final test best: {best} (MAE={best_mae:.4f})")
+        if "THUNDER_py" in df["method"].values:
+            thd = df[df["method"] == "THUNDER_py"]["MAE"].mean()
+            improv = (1 - best_mae / thd) * 100
+            print(f"  vs THUNDER Python: {improv:+.1f}% improvement")
     print()
 
 

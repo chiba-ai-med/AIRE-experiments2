@@ -1,0 +1,19 @@
+Loaded: 1232364 features, K=4
+
+Seed 5000
+  Full_bw5_FS15_FrobKL          : MAE=0.03192 (32.9s)
+  No_bandwidth(bw=1)            : MAE=0.03707 (29.7s)
+  No_FS(100%)                   : MAE=0.07093 (167.6s)
+  Single_stage_KL               : MAE=0.07215 (262.6s)
+  S1=KL_S2=KL                   : MAE=0.03776 (106.0s)
+  S1=Frob_S2=Frob               : MAE=0.05967 (26.9s)
+  FS_5pct                       : MAE=0.03874 (25.5s)
+  FS_30pct                      : MAE=0.05122 (66.1s)
+  FS_50pct                      : MAE=0.06150 (101.6s)
+  bw=2                          : MAE=0.03577 (35.0s)
+  bw=3                          : MAE=0.03707 (37.8s)
+  bw=10                         : MAE=0.02973 (44.1s)
+
+Seed 6000
+  Full_bw5_FS15_FrobKL          : MAE=0.03245 (36.9s)
+  No_bandwidth(bw=1)            : MAE=0.03676 (31.6s)

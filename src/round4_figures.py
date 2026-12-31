@@ -29,6 +29,8 @@ def load_all():
         ("exchange", "thunder_exchange/exchange_chr19.csv"),
         ("fullgenome", "fullgenome/fullgenome_validation.csv"),
         ("final_test", "final_test/final_test.csv"),
+        ("ablation", "ablation/ablation.csv"),
+        ("robustness", "robustness/robustness.csv"),
     ]:
         p = os.path.join(RESULTS_DIR, path)
         if os.path.exists(p):
@@ -283,6 +285,100 @@ def fig_final_test(dfs):
     save(fig, "fig_final_test")
 
 
+def fig_ablation(dfs):
+    """Ablation study: contribution of each component."""
+    if "ablation" not in dfs:
+        print("  ablation not available, skipping")
+        return
+    df = dfs["ablation"]
+    summary = df.groupby("method").agg(
+        MAE_mean=("MAE", "mean"), MAE_std=("MAE", "std"),
+    ).sort_values("MAE_mean")
+
+    display_names = {
+        "Full_bw5_FS15_FrobKL": "Full model",
+        "No_bandwidth(bw=1)": "No bandwidth\nmerging",
+        "No_FS(100%)": "No feature\nselection",
+        "Single_stage_KL": "Single-stage\nKL only",
+        "S1=KL_S2=KL": "Both stages\nKL",
+        "S1=Frob_S2=Frob": "Both stages\nFrobenius",
+        "FS_5pct": "FS 5%",
+        "FS_30pct": "FS 30%",
+        "FS_50pct": "FS 50%",
+        "bw=2": "bw=2",
+        "bw=3": "bw=3",
+        "bw=10": "bw=10",
+    }
+
+    fig, ax = plt.subplots(figsize=(12, 5))
+    methods = list(summary.index)
+    x = np.arange(len(methods))
+    colors = []
+    for m in methods:
+        if m == "Full_bw5_FS15_FrobKL":
+            colors.append("#1976D2")
+        elif m.startswith("No_") or m == "Single_stage_KL":
+            colors.append("#D32F2F")
+        elif m.startswith("S1=") or m.startswith("FS_") or m.startswith("bw="):
+            colors.append("#64B5F6")
+        else:
+            colors.append("#9E9E9E")
+
+    ax.bar(x, summary["MAE_mean"], yerr=summary["MAE_std"],
+           color=colors, edgecolor="white", capsize=3)
+    ax.set_xticks(x)
+    ax.set_xticklabels([display_names.get(m, m) for m in methods],
+                       fontsize=8, rotation=0)
+    ax.set_ylabel("MAE (lower is better)", fontsize=11)
+    ax.set_title("Ablation study (full genome, 1.2M features)", fontsize=13)
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+
+    full_mae = summary.loc["Full_bw5_FS15_FrobKL", "MAE_mean"] if "Full_bw5_FS15_FrobKL" in summary.index else None
+    if full_mae:
+        ax.axhline(full_mae, color="#1976D2", linestyle="--", alpha=0.5, linewidth=0.8)
+
+    fig.tight_layout()
+    save(fig, "fig_ablation")
+
+
+def fig_robustness(dfs):
+    """Noise robustness: MAE degradation with noise level."""
+    if "robustness" not in dfs:
+        print("  robustness not available, skipping")
+        return
+    df = dfs["robustness"]
+    df = df.dropna(subset=["MAE"])
+
+    fig, ax = plt.subplots(figsize=(8, 5))
+    method_colors = {
+        "ConsFS+KL_5run": ("#1976D2", "^"),
+        "FS_ent+KL_30pct": ("#64B5F6", "o"),
+        "THUNDER_py": ("#D32F2F", "s"),
+        "RIPHAMMER_orig": ("#9E9E9E", "D"),
+        "StdNMF_Frob": ("#757575", "v"),
+    }
+
+    for method in df["method"].unique():
+        sub = df[df["method"] == method]
+        grouped = sub.groupby("noise_level").agg(
+            MAE_mean=("MAE", "mean"), MAE_std=("MAE", "std"),
+        )
+        c, m = method_colors.get(method, ("#000000", "o"))
+        ax.errorbar(grouped.index * 100, grouped["MAE_mean"],
+                     yerr=grouped["MAE_std"], marker=m, color=c,
+                     linewidth=2, capsize=4, markersize=6, label=method)
+
+    ax.set_xlabel("Noise level (% of signal std)", fontsize=11)
+    ax.set_ylabel("MAE (lower is better)", fontsize=11)
+    ax.set_title("Noise robustness (chr19)", fontsize=13)
+    ax.legend(fontsize=9, loc="lower right")
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+    fig.tight_layout()
+    save(fig, "fig_robustness")
+
+
 def main():
     os.chdir(os.path.join(os.path.dirname(__file__), ".."))
     print("Loading results...")
@@ -296,6 +392,8 @@ def main():
     fig_exchange(dfs)
     fig_efficiency(dfs)
     fig_final_test(dfs)
+    fig_ablation(dfs)
+    fig_robustness(dfs)
     print("\nDone!")
 
 

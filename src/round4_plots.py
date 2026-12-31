@@ -41,12 +41,18 @@ def load_results(results_dir):
         ("screening", "screening_chr19.csv"),
         ("exchange", "thunder_exchange/exchange_chr19.csv"),
         ("fullgenome", "fullgenome/fullgenome_validation.csv"),
-        ("final_test", "finaltest/finaltest.csv"),
+        ("final_test", "final_test/final_test.csv"),
         ("thunder_r", "thunder_nrun_5seeds.csv"),
+        ("ablation", "ablation/ablation.csv"),
+        ("thunder_r_fg", "thunder_r_fullgenome/thunder_r_fullgenome.csv"),
     ]:
         p = os.path.join(results_dir, path)
         if os.path.exists(p):
             data[name] = pd.read_csv(p)
+    if "final_test" not in data:
+        p = os.path.join(results_dir, "finaltest", "finaltest.csv")
+        if os.path.exists(p):
+            data["final_test"] = pd.read_csv(p)
     return data
 
 
@@ -298,34 +304,52 @@ def fig_g_final_test(data, outdir):
 
     short_names = {
         "FROZEN_ConsFS+KL_5run_best_30pct": "ConsFS+KL\n(5-run best)",
+        "ConsFS+KL_5run": "ConsFS+KL\n(5-run best)",
         "FROZEN_S4_bw5_ent+KL_15pct": "BW5+FS15%\n(fast)",
+        "S4_bw5_ent+KL_15pct": "BW5+FS15%\n(fast)",
         "THUNDER_py_fixed": "THUNDER\n(Python)",
+        "THUNDER_py": "THUNDER\n(Python)",
         "RIPHAMMER_baseline": "RIPHAMMER\nbaseline",
+        "RIPHAMMER_orig": "RIPHAMMER\nbaseline",
         "StdNMF": "StdNMF",
+        "StdNMF_Frob": "StdNMF",
+        "FS_ent+KL_30pct": "FS 30%",
+        "FS_ent+KL_15pct": "FS 15%",
+        "FS_ent+KL_5pct": "FS 5%",
     }
     method_colors = {
         "FROZEN_ConsFS+KL_5run_best_30pct": "#1F77B4",
+        "ConsFS+KL_5run": "#1F77B4",
         "FROZEN_S4_bw5_ent+KL_15pct": "#2CA02C",
+        "S4_bw5_ent+KL_15pct": "#2CA02C",
         "THUNDER_py_fixed": "#D62728",
+        "THUNDER_py": "#D62728",
         "RIPHAMMER_baseline": "#FF7F0E",
+        "RIPHAMMER_orig": "#FF7F0E",
         "StdNMF": "#7F7F7F",
+        "StdNMF_Frob": "#7F7F7F",
+        "FS_ent+KL_30pct": "#9467BD",
+        "FS_ent+KL_15pct": "#8C564B",
+        "FS_ent+KL_5pct": "#E377C2",
     }
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10, 4.5))
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 5))
 
     x = np.arange(len(summary))
     colors = [method_colors.get(m, "#999999") for m in summary.index]
     ax1.bar(x, summary["MAE_mean"], yerr=summary["MAE_std"],
             capsize=3, color=colors, edgecolor="black", linewidth=0.5)
     ax1.set_xticks(x)
-    ax1.set_xticklabels([short_names.get(m, m) for m in summary.index], fontsize=8)
+    ax1.set_xticklabels([short_names.get(m, m) for m in summary.index],
+                        fontsize=7, rotation=30, ha="right")
     ax1.set_ylabel("MAE (lower is better)")
     ax1.set_title("Final test: MAE (10 repeats, held-out seeds)")
 
     ax2.bar(x, summary["r_mean"], yerr=summary["r_std"],
             capsize=3, color=colors, edgecolor="black", linewidth=0.5)
     ax2.set_xticks(x)
-    ax2.set_xticklabels([short_names.get(m, m) for m in summary.index], fontsize=8)
+    ax2.set_xticklabels([short_names.get(m, m) for m in summary.index],
+                        fontsize=7, rotation=30, ha="right")
     ax2.set_ylabel("Pearson r (higher is better)")
     ax2.set_title("Final test: Correlation")
     ax2.set_ylim(0.6, 1.05)
@@ -342,22 +366,22 @@ def fig_h_validation_vs_finaltest(data, outdir):
     if "fullgenome" not in data or "final_test" not in data:
         return
 
-    common_methods = {
-        "ConsFS+KL_5run_best_30pct": "FROZEN_ConsFS+KL_5run_best_30pct",
-        "S4_bw5_ent+KL_15pct": "FROZEN_S4_bw5_ent+KL_15pct",
-        "THUNDER_py_fixed": "THUNDER_py_fixed",
-        "RIPHAMMER_baseline": "RIPHAMMER_baseline",
-        "StdNMF": "StdNMF",
+    val_to_test = {
+        "ConsFS+KL_5run_best_30pct": "ConsFS+KL_5run",
+        "S4_bw5_ent+KL_15pct": "S4_bw5_ent+KL_15pct",
+        "THUNDER_py_fixed": "THUNDER_py",
+        "RIPHAMMER_baseline": "RIPHAMMER_orig",
+        "StdNMF": "StdNMF_Frob",
     }
 
     val_summary = data["fullgenome"].groupby("method")["MAE"].agg(["mean", "std"])
     test_summary = data["final_test"].groupby("method")["MAE"].agg(["mean", "std"])
 
-    labels = list(common_methods.keys())
+    labels = list(val_to_test.keys())
     val_mae = [val_summary.loc[k, "mean"] if k in val_summary.index else np.nan for k in labels]
     val_std = [val_summary.loc[k, "std"] if k in val_summary.index else 0 for k in labels]
-    test_mae = [test_summary.loc[v, "mean"] if v in test_summary.index else np.nan for v in common_methods.values()]
-    test_std = [test_summary.loc[v, "std"] if v in test_summary.index else 0 for v in common_methods.values()]
+    test_mae = [test_summary.loc[v, "mean"] if v in test_summary.index else np.nan for v in val_to_test.values()]
+    test_std = [test_summary.loc[v, "std"] if v in test_summary.index else 0 for v in val_to_test.values()]
 
     fig, ax = plt.subplots(figsize=(8, 4.5))
     x = np.arange(len(labels))
@@ -379,6 +403,107 @@ def fig_h_validation_vs_finaltest(data, outdir):
     print("  fig_h saved")
 
 
+def fig_i_ablation(data, outdir):
+    """Ablation study: contribution of each component."""
+    if "ablation" not in data:
+        return
+    df = data["ablation"]
+    summary = df.groupby("method").agg(
+        MAE_mean=("MAE", "mean"), MAE_std=("MAE", "std"),
+    )
+    display_order = [
+        "Full_bw5_FS15_FrobKL", "No_bandwidth(bw=1)", "No_FS(100%)",
+        "Single_stage_KL", "S1=KL_S2=KL", "S1=Frob_S2=Frob",
+        "FS_5pct", "FS_30pct", "FS_50pct",
+        "bw=2", "bw=3", "bw=10",
+    ]
+    existing = [m for m in display_order if m in summary.index]
+    summary = summary.loc[existing]
+    full_mae = summary.loc["Full_bw5_FS15_FrobKL", "MAE_mean"]
+
+    colors = []
+    for m in existing:
+        if m == "Full_bw5_FS15_FrobKL":
+            colors.append("#1F77B4")
+        elif summary.loc[m, "MAE_mean"] < full_mae:
+            colors.append("#2CA02C")
+        elif summary.loc[m, "MAE_mean"] < full_mae * 1.3:
+            colors.append("#FF7F0E")
+        else:
+            colors.append("#D62728")
+
+    fig, ax = plt.subplots(figsize=(10, 5))
+    x = np.arange(len(existing))
+    ax.barh(x, summary["MAE_mean"], xerr=summary["MAE_std"],
+            capsize=3, color=colors, edgecolor="black", linewidth=0.5)
+    ax.set_yticks(x)
+    ax.set_yticklabels(existing, fontsize=8)
+    ax.axvline(full_mae, color="#1F77B4", linestyle="--", alpha=0.7, label="Full model")
+    ax.set_xlabel("MAE (lower is better)")
+    ax.set_title("Ablation study: component contributions")
+    ax.legend(loc="lower right")
+    ax.invert_yaxis()
+    fig.tight_layout()
+    fig.savefig(os.path.join(outdir, "fig_i_ablation.png"))
+    fig.savefig(os.path.join(outdir, "fig_i_ablation.pdf"))
+    plt.close(fig)
+    print("  fig_i saved (ablation)")
+
+
+def fig_j_thunder_r_fullgenome(data, outdir):
+    """THUNDER R full-genome comparison: ConsFS+KL vs THUNDER R nrun=1&5."""
+    if "thunder_r_fg" not in data or "final_test" not in data:
+        return
+    trfg = data["thunder_r_fg"]
+    ft = data["final_test"]
+
+    cons_mae = ft[ft.method == "ConsFS+KL_5run"]["MAE"]
+    nrun1 = trfg[trfg.method == "THUNDER_R_nrun1"]
+    nrun5 = trfg[trfg.method == "THUNDER_R_nrun5"]
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 5))
+
+    methods = ["ConsFS+KL\n(5-run best)", "THUNDER R\nnrun=1", "THUNDER R\nnrun=5"]
+    mae_means = [cons_mae.mean(), nrun1["MAE"].mean(), nrun5["MAE"].mean()]
+    mae_stds = [cons_mae.std(), nrun1["MAE"].std(), nrun5["MAE"].std()]
+    colors_mae = ["#1F77B4", "#D62728", "#8B0000"]
+
+    x = np.arange(3)
+    bars = ax1.bar(x, mae_means, yerr=mae_stds, capsize=4,
+                   color=colors_mae, edgecolor="black", linewidth=0.5)
+    ax1.set_xticks(x)
+    ax1.set_xticklabels(methods, fontsize=9)
+    ax1.set_ylabel("MAE (lower is better)")
+    ax1.set_title("Accuracy: ConsFS+KL vs THUNDER R (full genome)")
+    ax1.text(0.98, 0.95, "p=0.44 (n.s.)\nConsFS vs THR nrun=5",
+             transform=ax1.transAxes, ha="right", va="top", fontsize=8,
+             bbox=dict(boxstyle="round,pad=0.3", facecolor="wheat", alpha=0.5))
+
+    time_means = [
+        ft[ft.method == "ConsFS+KL_5run"]["elapsed_seconds"].mean(),
+        nrun1["elapsed_seconds"].mean(),
+        nrun5["elapsed_seconds"].mean(),
+    ]
+    bars2 = ax2.bar(x, time_means, color=colors_mae, edgecolor="black", linewidth=0.5)
+    ax2.set_xticks(x)
+    ax2.set_xticklabels(methods, fontsize=9)
+    ax2.set_ylabel("Time (seconds)")
+    ax2.set_title("Computation time")
+    for i, (b, t) in enumerate(zip(bars2, time_means)):
+        ax2.text(b.get_x() + b.get_width()/2, b.get_height() + 50,
+                 f"{t:.0f}s", ha="center", va="bottom", fontsize=9, fontweight="bold")
+    ax2.text(0.98, 0.95, "14× speedup",
+             transform=ax2.transAxes, ha="right", va="top", fontsize=10,
+             fontweight="bold", color="#1F77B4")
+
+    fig.suptitle("ConsFS+KL matches THUNDER R accuracy at 14× lower cost", fontsize=13, y=1.02)
+    fig.tight_layout()
+    fig.savefig(os.path.join(outdir, "fig_j_thunder_r_fullgenome.png"))
+    fig.savefig(os.path.join(outdir, "fig_j_thunder_r_fullgenome.pdf"))
+    plt.close(fig)
+    print("  fig_j saved (thunder_r_fullgenome)")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--results-dir", default="results/round4")
@@ -397,6 +522,8 @@ def main():
     fig_f_thunder_nrun(data, args.outdir)
     fig_g_final_test(data, args.outdir)
     fig_h_validation_vs_finaltest(data, args.outdir)
+    fig_i_ablation(data, args.outdir)
+    fig_j_thunder_r_fullgenome(data, args.outdir)
     print("\nDone!")
 
 

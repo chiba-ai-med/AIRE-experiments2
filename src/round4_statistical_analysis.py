@@ -156,6 +156,47 @@ def main():
                     print(f"  {r['method_a']:35s} vs {r['method_b']:35s}: "
                           f"diff={r['mean_diff']:.5f} p={r['wilcoxon_p']:.4f} {sig}")
 
+    # Final test comparisons
+    if "final_test" in data:
+        df = data["final_test"]
+        methods_ft = sorted(df["method"].unique())
+        seed_col = "seed" if "seed" in df.columns else "repeat"
+        print(f"\n{'='*70}")
+        print(f"Paired comparisons (final test, n={df[seed_col].nunique()})")
+        print(f"{'='*70}")
+        for i, ma in enumerate(methods_ft):
+            for mb in methods_ft[i+1:]:
+                r = paired_comparison(df, ma, mb, seed_col)
+                if r:
+                    sig = "***" if r["wilcoxon_p"] < 0.001 else \
+                          "**" if r["wilcoxon_p"] < 0.01 else \
+                          "*" if r["wilcoxon_p"] < 0.05 else "ns"
+                    print(f"  {r['method_a']:25s} vs {r['method_b']:25s}: "
+                          f"diff={r['mean_diff']:+.5f} p={r['wilcoxon_p']:.4f} {sig} "
+                          f"({r['a_wins']}-{r['b_wins']}-{r['ties']})")
+
+    # THUNDER R full-genome comparison
+    thunder_r_fg = os.path.join(args.results_dir, "thunder_r_fullgenome", "thunder_r_fullgenome.csv")
+    if os.path.exists(thunder_r_fg):
+        trfg = pd.read_csv(thunder_r_fg)
+        print(f"\n{'='*70}")
+        print("THUNDER R Full-Genome Benchmark")
+        print(f"{'='*70}")
+        summarize_dataset(trfg, "thunder_r_fullgenome")
+
+        nrun1 = trfg[trfg.method == "THUNDER_R_nrun1"].sort_values("seed")["MAE"].values
+        nrun5 = trfg[trfg.method == "THUNDER_R_nrun5"].sort_values("seed")["MAE"].values
+        if len(nrun1) >= 3 and len(nrun5) >= 3:
+            stat, p = stats.wilcoxon(nrun1, nrun5, alternative="two-sided")
+            print(f"\n  nrun=1 vs nrun=5: Wilcoxon p={p:.4f} (n={len(nrun1)})")
+
+        if "final_test" in data:
+            cons = data["final_test"][data["final_test"].method == "ConsFS+KL_5run"]["MAE"].values
+            print(f"\n  ConsFS+KL_5run (final test, n={len(cons)}): MAE={cons.mean():.4f}±{cons.std():.4f}")
+            print(f"  THUNDER_R_nrun5 (val seeds, n={len(nrun5)}): MAE={nrun5.mean():.4f}±{nrun5.std():.4f}")
+            u_stat, u_p = stats.mannwhitneyu(cons, nrun5, alternative="two-sided")
+            print(f"  Mann-Whitney U={u_stat}, p={u_p:.4f} (unpaired, different seed sets)")
+
     # Efficiency
     print(f"\n{'='*70}")
     print("Computational efficiency")
