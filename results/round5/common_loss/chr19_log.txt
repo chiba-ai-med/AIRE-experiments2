@@ -1,0 +1,126 @@
+chr19 only: 30090 features
+Loaded: 30090 features, K=4
+
+============================================================
+Seed 5000
+  10 runs done. Stage2 loss range: [0.0224, 0.1716]
+  Oracle MAE: 0.03982 (run 1)
+  L1_stage2_loss      : MAE=0.03982 (run 1)
+  L2_common_frob      : MAE=0.04103 (run 0)
+  L3_common_kl        : MAE=0.04103 (run 0)
+  L4_common_b15       : MAE=0.04103 (run 0)
+  L5_common_b05       : MAE=0.04188 (run 8)
+  L6_neg_corr         : MAE=0.04103 (run 0)
+  L7_norm_frob        : MAE=0.09823 (run 7)
+  Loss-MAE Spearman correlations:
+    L1_stage2_loss      : rho=0.661 p=0.0376
+    L2_common_frob      : rho=0.733 p=0.0158
+    L3_common_kl        : rho=0.624 p=0.0537
+    L4_common_b15       : rho=0.733 p=0.0158
+    L5_common_b05       : rho=0.685 p=0.0289
+    L6_neg_corr         : rho=0.733 p=0.0158
+    L7_norm_frob        : rho=-0.733 p=0.0158
+
+============================================================
+Seed 6000
+  10 runs done. Stage2 loss range: [0.0212, 0.4741]
+  Oracle MAE: 0.01631 (run 7)
+  L1_stage2_loss      : MAE=0.04223 (run 9)
+  L2_common_frob      : MAE=0.03536 (run 2)
+  L3_common_kl        : MAE=0.03536 (run 2)
+  L4_common_b15       : MAE=0.03536 (run 2)
+  L5_common_b05       : MAE=0.01631 (run 7)
+  L6_neg_corr         : MAE=0.03536 (run 2)
+  L7_norm_frob        : MAE=0.10028 (run 5)
+  Loss-MAE Spearman correlations:
+    L1_stage2_loss      : rho=0.503 p=0.1383
+    L2_common_frob      : rho=0.830 p=0.0029
+    L3_common_kl        : rho=0.842 p=0.0022
+    L4_common_b15       : rho=0.915 p=0.0002
+    L5_common_b05       : rho=0.879 p=0.0008
+    L6_neg_corr         : rho=0.830 p=0.0029
+    L7_norm_frob        : rho=-0.830 p=0.0029
+
+============================================================
+Seed 7000
+  10 runs done. Stage2 loss range: [0.0290, 0.1641]
+  Oracle MAE: 0.02180 (run 9)
+  L1_stage2_loss      : MAE=0.02929 (run 1)
+  L2_common_frob      : MAE=0.03675 (run 6)
+  L3_common_kl        : MAE=0.03675 (run 6)
+  L4_common_b15       : MAE=0.03675 (run 6)
+  L5_common_b05       : MAE=0.03675 (run 6)
+  L6_neg_corr         : MAE=0.03675 (run 6)
+  L7_norm_frob        : MAE=0.04371 (run 5)
+  Loss-MAE Spearman correlations:
+    L1_stage2_loss      : rho=0.794 p=0.0061
+    L2_common_frob      : rho=0.006 p=0.9867
+    L3_common_kl        : rho=0.236 p=0.5109
+    L4_common_b15       : rho=0.188 p=0.6032
+    L5_common_b05       : rho=0.661 p=0.0376
+    L6_neg_corr         : rho=0.006 p=0.9867
+    L7_norm_frob        : rho=-0.006 p=0.9867
+
+============================================================
+Seed 8000
+  10 runs done. Stage2 loss range: [0.0558, 0.1594]
+  Oracle MAE: 0.02692 (run 8)
+  L1_stage2_loss      : MAE=0.02692 (run 8)
+  L2_common_frob      : MAE=0.04810 (run 2)
+  L3_common_kl        : MAE=0.02692 (run 8)
+  L4_common_b15       : MAE=0.04810 (run 2)
+  L5_common_b05       : MAE=0.02692 (run 8)
+  L6_neg_corr         : MAE=0.04810 (run 2)
+  L7_norm_frob        : MAE=0.06926 (run 9)
+  Loss-MAE Spearman correlations:
+    L1_stage2_loss      : rho=0.927 p=0.0001
+    L2_common_frob      : rho=0.673 p=0.0330
+    L3_common_kl        : rho=0.661 p=0.0376
+    L4_common_b15       : rho=0.588 p=0.0739
+    L5_common_b05       : rho=0.782 p=0.0075
+    L6_neg_corr         : rho=0.673 p=0.0330
+    L7_norm_frob        : rho=-0.673 p=0.0330
+
+============================================================
+Seed 9000
+  10 runs done. Stage2 loss range: [0.0306, 0.2540]
+  Oracle MAE: 0.01171 (run 1)
+  L1_stage2_loss      : MAE=0.01673 (run 0)
+  L2_common_frob      : MAE=0.01673 (run 0)
+  L3_common_kl        : MAE=0.01673 (run 0)
+  L4_common_b15       : MAE=0.01673 (run 0)
+  L5_common_b05       : MAE=0.01673 (run 0)
+  L6_neg_corr         : MAE=0.01673 (run 0)
+  L7_norm_frob        : MAE=0.10453 (run 8)
+  Loss-MAE Spearman correlations:
+    L1_stage2_loss      : rho=0.867 p=0.0012
+    L2_common_frob      : rho=0.794 p=0.0061
+    L3_common_kl        : rho=0.879 p=0.0008
+    L4_common_b15       : rho=0.794 p=0.0061
+    L5_common_b05       : rho=0.891 p=0.0005
+    L6_neg_corr         : rho=0.794 p=0.0061
+    L7_norm_frob        : rho=-0.794 p=0.0061
+
+============================================================
+=== Summary: Mean MAE by selection method ===
+                MAE_mean   MAE_std
+selection                         
+Oracle_MAE      0.023311  0.010857
+L5_common_b05   0.027717  0.011549
+L1_stage2_loss  0.030997  0.010334
+L3_common_kl    0.031358  0.009650
+L4_common_b15   0.035595  0.011654
+L2_common_frob  0.035595  0.011654
+L6_neg_corr     0.035595  0.011654
+L7_norm_frob    0.083200  0.026108
+
+=== Overall loss-MAE Spearman ===
+  L1_stage2_loss      : rho=0.503 p=0.000196
+  L2_common_frob      : rho=0.699 p=0.000000
+  L3_common_kl        : rho=0.772 p=0.000000
+  L4_common_b15       : rho=0.704 p=0.000000
+  L5_common_b05       : rho=0.837 p=0.000000
+  L6_neg_corr         : rho=0.702 p=0.000000
+  L7_norm_frob        : rho=-0.359 p=0.010516
+
+Saved to results/round5/common_loss/common_loss_selection.csv and results/round5/common_loss/per_run_losses.csv

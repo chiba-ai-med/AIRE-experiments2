@@ -1,0 +1,112 @@
+chr19 only: 30090 features
+Loaded: 30090 features, K=4
+N_runs=10, seeds=[5000, 6000, 7000, 8000, 9000]
+
+============================================================
+Seed 5000
+  Running 10 TwoStageNMF restarts...
+  Done in 30.3s
+  Losses: min=0.0224 max=0.1716 std=0.0427
+  C0_best_of_N: MAE=0.03982 r=0.9944 (0.0s)
+  C1_mean_all: MAE=0.03469 r=0.9853 (0.2s)
+  C2_median_all: MAE=0.03791 r=0.9928 (0.2s)
+  C3_trimmed_mean: MAE=0.03402 r=0.9892 (0.2s)
+  C4_mean_top50: MAE=0.02063 r=0.9989 (0.1s)
+  C5_mean_top30: MAE=0.04492 r=0.9948 (0.1s)
+  C6_connectivity: MAE=0.03469 r=0.9853 (0.3s)
+  C7_twostage_cons: MAE=0.03379 r=0.9980 (17.1s)
+  C8_consensus_W: MAE=0.03961 r=0.9899 (14.1s)
+  C9_mean_refine: MAE=0.04423 r=0.9756 (1.7s)
+  C10_geometric: MAE=0.04332 r=0.9594 (0.1s)
+  C11_power_mean: MAE=0.03286 r=0.9813 (0.1s)
+
+============================================================
+Seed 6000
+  Running 10 TwoStageNMF restarts...
+  Done in 16.7s
+  Losses: min=0.0212 max=0.4741 std=0.1759
+  C0_best_of_N: MAE=0.04223 r=0.9933 (0.0s)
+  C1_mean_all: MAE=0.02421 r=0.9884 (0.1s)
+  C2_median_all: MAE=0.01721 r=0.9955 (0.1s)
+  C3_trimmed_mean: MAE=0.02114 r=0.9910 (0.1s)
+  C4_mean_top50: MAE=0.02776 r=0.9976 (0.0s)
+  C5_mean_top30: MAE=0.05045 r=0.9937 (0.0s)
+  C6_connectivity: MAE=0.02421 r=0.9884 (0.1s)
+  C7_twostage_cons: MAE=0.02853 r=0.9935 (10.7s)
+  C8_consensus_W: MAE=0.05184 r=0.8831 (12.1s)
+  C9_mean_refine: MAE=0.04336 r=0.8985 (1.6s)
+  C10_geometric: MAE=0.02048 r=0.9895 (0.2s)
+  C11_power_mean: MAE=0.02036 r=0.9900 (0.2s)
+
+============================================================
+Seed 7000
+  Running 10 TwoStageNMF restarts...
+  Done in 28.3s
+  Losses: min=0.0290 max=0.1641 std=0.0405
+  C0_best_of_N: MAE=0.02929 r=0.9964 (0.0s)
+  C1_mean_all: MAE=0.01553 r=0.9927 (0.2s)
+  C2_median_all: MAE=0.01571 r=0.9945 (0.2s)
+  C3_trimmed_mean: MAE=0.01513 r=0.9937 (0.2s)
+  C4_mean_top50: MAE=0.01827 r=0.9976 (0.1s)
+  C5_mean_top30: MAE=0.01212 r=0.9987 (0.0s)
+  C6_connectivity: MAE=0.01553 r=0.9927 (0.1s)
+  C7_twostage_cons: MAE=0.02475 r=0.9962 (18.9s)
+  C8_consensus_W: MAE=0.01779 r=0.9898 (8.4s)
+  C9_mean_refine: MAE=0.03081 r=0.9766 (1.2s)
+  C10_geometric: MAE=0.02039 r=0.9884 (0.2s)
+  C11_power_mean: MAE=0.01603 r=0.9922 (0.1s)
+
+============================================================
+Seed 8000
+  Running 10 TwoStageNMF restarts...
+  Done in 14.8s
+  Losses: min=0.0558 max=0.1594 std=0.0339
+  C0_best_of_N: MAE=0.02692 r=0.9981 (0.0s)
+  C1_mean_all: MAE=0.03082 r=0.9931 (0.1s)
+  C2_median_all: MAE=0.03121 r=0.9948 (0.1s)
+  C3_trimmed_mean: MAE=0.03038 r=0.9938 (0.1s)
+  C4_mean_top50: MAE=0.02027 r=0.9979 (0.0s)
+  C5_mean_top30: MAE=0.01516 r=0.9981 (0.0s)
+  C6_connectivity: MAE=0.03082 r=0.9931 (0.1s)
+  C7_twostage_cons: MAE=0.04887 r=0.9875 (10.7s)
+  C8_consensus_W: MAE=0.03262 r=0.9935 (12.3s)
+  C9_mean_refine: MAE=0.03046 r=0.9943 (2.0s)
+  C10_geometric: MAE=0.04015 r=0.9873 (0.1s)
+  C11_power_mean: MAE=0.03228 r=0.9926 (0.1s)
+
+============================================================
+Seed 9000
+  Running 10 TwoStageNMF restarts...
+  Done in 20.7s
+  Losses: min=0.0306 max=0.2540 std=0.0787
+  C0_best_of_N: MAE=0.01673 r=0.9966 (0.0s)
+  C1_mean_all: MAE=0.02926 r=0.9965 (0.2s)
+  C2_median_all: MAE=0.02151 r=0.9979 (0.2s)
+  C3_trimmed_mean: MAE=0.02735 r=0.9972 (0.3s)
+  C4_mean_top50: MAE=0.01116 r=0.9988 (0.1s)
+  C5_mean_top30: MAE=0.01071 r=0.9978 (0.1s)
+  C6_connectivity: MAE=0.02926 r=0.9965 (0.3s)
+  C7_twostage_cons: MAE=0.03515 r=0.9964 (17.0s)
+  C8_consensus_W: MAE=0.03108 r=0.9942 (8.0s)
+  C9_mean_refine: MAE=0.04093 r=0.9865 (1.4s)
+  C10_geometric: MAE=0.04011 r=0.9836 (0.2s)
+  C11_power_mean: MAE=0.02628 r=0.9972 (0.1s)
+
+============================================================
+=== Summary ===
+                  MAE_mean   MAE_std    r_mean  time_mean
+method                                                   
+C4_mean_top50     0.019618  0.005937  0.998161   0.074010
+C2_median_all     0.024712  0.009537  0.995114   0.157071
+C11_power_mean    0.025564  0.007363  0.990652   0.111551
+C3_trimmed_mean   0.025603  0.007523  0.992995   0.171460
+C5_mean_top30     0.026673  0.019351  0.996621   0.036467
+C1_mean_all       0.026901  0.007385  0.991200   0.147570
+C6_connectivity   0.026901  0.007385  0.991200   0.170911
+C0_best_of_N      0.030997  0.010334  0.995762   0.000070
+C10_geometric     0.032887  0.011444  0.981647   0.144055
+C7_twostage_cons  0.034220  0.009190  0.994347  14.901468
+C8_consensus_W    0.034589  0.012462  0.970125  10.953838
+C9_mean_refine    0.037959  0.006796  0.966304   1.566355
+
+Saved 60 rows to results/round5/consensus_methods/consensus_methods.csv

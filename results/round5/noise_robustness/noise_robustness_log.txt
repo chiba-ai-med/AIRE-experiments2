@@ -1,0 +1,53 @@
+Loaded: 1232364 features, K=4
+
+============================================================
+Seed 5000
+  none                 RIPHAMMER: MAE=0.03165 (435.4s)
+  poisson_100          RIPHAMMER: MAE=0.20304 (245.3s)
+  poisson_10           RIPHAMMER: MAE=0.20399 (262.5s)
+  poisson_1            RIPHAMMER: MAE=0.20742 (230.1s)
+  gaussian_30          RIPHAMMER: MAE=0.10997 (463.8s)
+  gaussian_20          RIPHAMMER: MAE=0.15323 (416.7s)
+  gaussian_10          RIPHAMMER: MAE=0.21004 (421.4s)
+  zero_inflation_0.1   RIPHAMMER: MAE=0.12312 (464.7s)
+  zero_inflation_0.3   RIPHAMMER: MAE=0.12406 (488.6s)
+  zero_inflation_0.5   RIPHAMMER: MAE=0.19496 (488.2s)
+
+============================================================
+Seed 6000
+  none                 RIPHAMMER: MAE=0.01964 (385.4s)
+  poisson_100          RIPHAMMER: MAE=0.20185 (232.7s)
+  poisson_10           RIPHAMMER: MAE=0.19776 (229.3s)
+  poisson_1            RIPHAMMER: MAE=0.22531 (218.3s)
+  gaussian_30          RIPHAMMER: MAE=0.12667 (353.4s)
+  gaussian_20          RIPHAMMER: MAE=0.15365 (384.2s)
+  gaussian_10          RIPHAMMER: MAE=0.17829 (390.6s)
+  zero_inflation_0.1   RIPHAMMER: MAE=0.07073 (373.0s)
+  zero_inflation_0.3   RIPHAMMER: MAE=0.11375 (362.8s)
+  zero_inflation_0.5   RIPHAMMER: MAE=0.14240 (363.8s)
+
+============================================================
+Seed 7000
+  none                 RIPHAMMER: MAE=0.01910 (370.1s)
+  poisson_100          RIPHAMMER: MAE=0.20148 (216.1s)
+  poisson_10           RIPHAMMER: MAE=0.16555 (219.9s)
+  poisson_1            RIPHAMMER: MAE=0.22239 (223.0s)
+  gaussian_30          RIPHAMMER: MAE=0.12157 (387.5s)
+  gaussian_20          RIPHAMMER: MAE=0.14392 (387.2s)
+  gaussian_10          RIPHAMMER: MAE=0.16820 (385.1s)
+  zero_inflation_0.1   RIPHAMMER: MAE=0.04403 (377.7s)
+  zero_inflation_0.3   RIPHAMMER: MAE=0.09897 (372.3s)
+  zero_inflation_0.5   RIPHAMMER: MAE=0.14667 (370.2s)
+
+============================================================
+=== Summary ===
+  none_0.0 RIPHAMMER_C3: MAE=0.02346±0.00710
+  poisson_100.0 RIPHAMMER_C3: MAE=0.20212±0.00081
+  poisson_10.0 RIPHAMMER_C3: MAE=0.18910±0.02063
+  poisson_1.0 RIPHAMMER_C3: MAE=0.21837±0.00959
+  gaussian_30.0 RIPHAMMER_C3: MAE=0.11940±0.00856
+  gaussian_20.0 RIPHAMMER_C3: MAE=0.15027±0.00550
+  gaussian_10.0 RIPHAMMER_C3: MAE=0.18551±0.02183
+  zero_inflation_0.1 RIPHAMMER_C3: MAE=0.07929±0.04023
+  zero_inflation_0.3 RIPHAMMER_C3: MAE=0.11226±0.01261
+  zero_inflation_0.5 RIPHAMMER_C3: MAE=0.16134±0.02919

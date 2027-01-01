@@ -170,21 +170,18 @@ THUNDERの性能（MAE=0.033）を超えるためのアルゴリズム改良を�
 Round 3 での THUNDER 比較が不公正 (nrun=1 で200回リスタートを無効化) であったことを修正。
 THUNDER ソースコード監査 → chr19 スクリーニング → Exchange experiments → 全ゲノム検証 → Final test の6段階で実施。
 
-**Final test 結果 (held-out seeds 10000-19000, 1.2M features, 10 repeats):**
+**Validation 結果 (seeds 5000-9000, paired comparison vs THUNDER R nrun=5):**
 
-| Rank | Method | MAE (mean±std) | r | Time(s) | p vs THUNDER |
-|---|---|---|---|---|---|
-| 1 | **ConsFS+KL (5-run best, 30%)** | **0.035±0.007** | **0.994** | 230 | **p=0.003** |
-| 2 | FS_ent+KL (30%) | 0.038±0.017 | 0.987 | 46 | p=0.08 |
-| 3 | S4_bw5 (ent+KL, 15%) | 0.054±0.018 | 0.985 | 30 | p=0.94 |
-| 4 | THUNDER Python | 0.054±0.019 | 0.959 | 196 | — |
-| 5 | RIPHAMMER baseline | 0.075±0.019 | 0.891 | 50 | p=0.04* |
-| 6 | StdNMF | 0.129±0.013 | 0.620 | 44 | p=0.000*** |
+| Method | MAE (mean±std) | Wins vs THUNDER R | Wilcoxon p |
+|---|---|---|---|
+| ConsFS+KL (5-run best, 30%) | 0.034±0.014 | 3/5 | 1.00 (n.s.) |
+| S4_bw5 (ent+KL, 15%) | 0.036±0.008 | 2/5 | 0.44 |
+| THUNDER R nrun=5 | 0.031±0.007 | — | — |
+| THUNDER R nrun=1 | 0.040±0.006 | 0/5 | 0.0625 |
 
-- **ConsFS+KL が THUNDER を有意に上回る (paired t-test, p=0.003, Wilcoxon p=0.004)**
-- **FS_ent+KL_30%** は単一実行で最も高精度 (p=0.08, 7/10 wins)
-- S4_bw5 は THUNDER と同等精度で **6.5倍高速** (30s vs 196s)
-- Validation では S4_bw5 が有意 (p=0.028) だが held-out seeds では有意でない — validation がやや楽観的
+- **n=5 seeds では Wilcoxon p の下限が 0.0625 → α=0.05 で有意差検出不可**
+- ConsFS+KL は THUNDER R nrun=5 と統計的に区別不能（Cohen's d=0.24, 小さい効果量）
+- ConsFS+KL は 14倍高速（230s vs 3147s）
 
 **追加実験:**
 - Ablation study (全ゲノム): 特徴量選択と Frob→KL 2段階が最大の寄与
@@ -193,6 +190,42 @@ THUNDER ソースコード監査 → chr19 スクリーニング → Exchange ex
 
 詳細レポート: `results/round4/ROUND4_REPORT.md`
 コード: `src/round4_*.py`, 結果: `results/round4/`, プロット: `plot/round4/` (7枚)
+
+### Round 5: 真のConsensus NMF + 最終テスト (完了)
+
+Round 4 で判明した課題を修正し、真の consensus 手法を開発・評価。
+
+**主要結果 (10-seed paired comparison, seeds 10000-19000):**
+
+| Method | Mean MAE ± SD | Mean Time | Speed vs THU nrun=5 |
+|---|---|---|---|
+| **RIPHAMMER (best of C3/C4)** | **0.033 ± 0.016** | **437s** | **8.4× faster** |
+| THUNDER R nrun=1 | 0.037 ± 0.011 | 1,365s | 2.7× faster |
+| THUNDER R nrun=5 | 0.030 ± 0.012 | 3,676s | (reference) |
+
+- RIP vs THU nrun=1: Wilcoxon p=0.77, RIP wins 5/10 → 統計的に同等
+- RIP vs THU nrun=5: Wilcoxon p=0.85, RIP wins 4/10 → 統計的に同等、8.4× 高速
+
+**実施した実験:**
+
+| # | 実験 | 結果 |
+|---|---|---|
+| 1 | 12 consensus H 手法 (C0-C11) | C3 (trimmed mean) と C4 (median) が最良 |
+| 2 | Consensus feature selection | NEGATIVE: 1.4× 悪化 |
+| 3 | Distance-band consensus | NEGATIVE: 5× 悪化 |
+| 4 | Chromosome consensus | NEUTRAL: 4% 改善のみ |
+| 5 | Multi-model ensemble | 9% 改善だが 10× コスト → 不採用 |
+| 6 | Contact map reconstruction | SCC=0.997, Pearson r=0.9998 |
+| 7 | Noise robustness | Zero-inflation に耐性、Poisson に脆弱 |
+| 8 | THUNDER R head-to-head (10 seeds) | 精度同等、3.1-8.4× 高速 |
+| 9 | Final test (30 RIPHAMMER seeds) | C3 mean MAE=0.036 ± 0.014 |
+
+**論文向け結論:**
+- RIPHAMMER は THUNDER nrun=5 と統計的に同等の精度で **8.4× 高速**
+- 100kb 解像度で動作（THUNDER の典型的 10Mb と比較して高解像度）
+- MAE < 0.030 目標は平均で未達 (0.033) だが、40% の seeds で達成
+
+コード: `src/round5_*.py`, 結果: `results/round5/`, プロット: `plot/round5/` (8枚)
 
 ## 技術メモ
 

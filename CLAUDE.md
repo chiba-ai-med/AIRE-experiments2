@@ -148,16 +148,37 @@ manuscript/                # レポート (日本語・英語)
 
 ### Round 4 最終結果
 
-Final test (held-out seeds 10000-19000, 1.2M features, 10 repeats):
+Validation (seeds 5000-9000, paired vs THUNDER R nrun=5):
 
-| Method | MAE | p vs THUNDER |
-|--------|-----|-------------|
-| ConsFS+KL (5-run best, 30%) | **0.035±0.007** | **p=0.003** |
-| FS_ent+KL (30%) | 0.038±0.017 | p=0.08 |
-| THUNDER Python | 0.054±0.019 | (ref) |
+| Method | MAE | Wins | Wilcoxon p |
+|--------|-----|------|-----------|
+| ConsFS+KL (5-run best, 30%) | 0.034±0.014 | 3/5 | 1.00 |
+| S4_bw5 (ent+KL, 15%) | 0.036±0.008 | 2/5 | 0.44 |
+| THUNDER R nrun=5 | 0.031±0.007 | — | — |
 
-ConsFS+KL が THUNDER を 35% 上回り有意 (p=0.003)。FS_ent+KL_30% は単一実行で最高精度。
+ConsFS+KL は THUNDER R nrun=5 と統計的に区別不能（Cohen's d=0.24）だが 14倍高速。
+注: Final test (seeds 10000-19000) の THUNDER R 比較は Round 5 で完了。
 Ablation: 特徴量選択 + Frob→KL 2段階が主要寄与。Noise robustness: 高精度手法ほどノイズに弱い。
+
+### Round 5 (完了)
+
+Round 4 の課題修正 + 真の consensus NMF 開発。最終的に RIPHAMMER は THUNDER R nrun=5 と
+統計的に同等の精度で 8.4× 高速であることを 10-seed paired comparison で確認。
+
+| Method | Mean MAE ± SD | Speed |
+|--------|---------------|-------|
+| RIPHAMMER (best of C3/C4) | 0.033 ± 0.016 | 437s |
+| THUNDER R nrun=1 | 0.037 ± 0.011 | 1,365s (3.1×) |
+| THUNDER R nrun=5 | 0.030 ± 0.012 | 3,676s (8.4×) |
+
+- RIP vs THU nrun=1: Wilcoxon p=0.77, wins 5/10
+- RIP vs THU nrun=5: Wilcoxon p=0.85, wins 4/10
+- Consensus methods: C3 (trimmed mean) と C4 (median) が最良
+- Band/chr consensus, consensus FS: いずれも改善せず
+- Multi-model ensemble: 9% 改善だが 10× コスト → 不採用
+- Noise robustness: zero-inflation に耐性、Poisson に脆弱
+
+コード: `src/round5_*.py`, 結果: `results/round5/`, プロット: `plot/round5/` (8枚)
 
 ## Migration from AIRE-experiments
 

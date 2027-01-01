@@ -1,0 +1,31 @@
+Loaded: 1232364 features, K=4
+
+=== Section 2.1: True H analysis ===
+  Seed 5000: cond=4.58 eff_rank=1.95 max_corr=0.512 entropy=1.134
+  Seed 6000: cond=3.99 eff_rank=1.90 max_corr=0.705 entropy=1.150
+  Seed 7000: cond=4.04 eff_rank=1.96 max_corr=0.589 entropy=1.141
+  Seed 8000: cond=3.16 eff_rank=2.22 max_corr=0.527 entropy=1.077
+  Seed 9000: cond=2.92 eff_rank=2.03 max_corr=0.448 entropy=1.116
+
+=== Section 2.3: Initialization analysis ===
+
+Seed 5000:
+  seed=5000 init 10/50: MAE=0.0629 S1=0.0710 nsel=184831
+  seed=5000 init 20/50: MAE=0.0281 S1=0.0895 nsel=184831
+  seed=5000 init 30/50: MAE=0.0668 S1=0.1035 nsel=184831
+  seed=5000 init 40/50: MAE=0.0525 S1=0.1094 nsel=184831
+  seed=5000 init 50/50: MAE=0.0389 S1=0.0945 nsel=184831
+  Oracle best MAE: 0.0281
+  Worst MAE: 0.1223
+  Median MAE: 0.0586
+  Best by Stage2 loss: 0.0475
+  Best by common Frob: 0.0374
+  Best by common KL: 0.0374
+  stage2_loss vs MAE: Spearman r=0.437 p=0.0015
+  common_frob_loss vs MAE: Spearman r=0.716 p=0.0000
+  common_kl_loss vs MAE: Spearman r=0.705 p=0.0000
+
+Seed 6000:
+  seed=6000 init 10/50: MAE=0.0402 S1=0.0618 nsel=184831
+  seed=6000 init 20/50: MAE=0.0329 S1=0.0642 nsel=184831
+  seed=6000 init 30/50: MAE=0.0392 S1=0.0658 nsel=184831

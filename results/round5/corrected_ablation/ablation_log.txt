@@ -1,0 +1,118 @@
+Loaded: 1232364 features, K=4
+
+Seed 5000
+  Full_bw5_FS15_FrobKL          : MAE=0.03192 r=0.9915 (76.3s)
+  bw=1_norm=True                : MAE=0.03707 r=0.9885 (62.4s)
+  bw=1_norm=False               : MAE=0.10823 r=0.6471 (42.3s)
+  bw=5_norm=False               : MAE=0.11039 r=0.6460 (44.8s)
+  bw=2                          : MAE=0.03577 r=0.9893 (51.2s)
+  bw=3                          : MAE=0.03707 r=0.9889 (39.8s)
+  bw=10                         : MAE=0.02973 r=0.9924 (49.9s)
+  FS_5pct                       : MAE=0.03874 r=0.9933 (32.5s)
+  FS_30pct                      : MAE=0.05122 r=0.9814 (119.9s)
+  FS_50pct                      : MAE=0.06150 r=0.9705 (193.2s)
+  No_FS(100%)                   : MAE=0.07093 r=0.9529 (367.1s)
+  S1=KL_S2=KL                   : MAE=0.03776 r=0.9871 (179.2s)
+  S1=Frob_S2=Frob               : MAE=0.05967 r=0.9697 (63.2s)
+  SingleStage_KL_bw5            : MAE=0.07712 r=0.9367 (317.3s)
+  SingleStage_Frob_bw5          : MAE=0.08134 r=0.8942 (94.3s)
+  SingleStage_KL_flat           : MAE=0.13030 r=0.5493 (276.5s)
+  SingleStage_Frob_flat         : MAE=0.12185 r=0.6188 (49.4s)
+
+Seed 6000
+  Full_bw5_FS15_FrobKL          : MAE=0.03245 r=0.9609 (43.9s)
+  bw=1_norm=True                : MAE=0.03676 r=0.9508 (42.9s)
+  bw=1_norm=False               : MAE=0.09070 r=0.7791 (49.7s)
+  bw=5_norm=False               : MAE=0.08338 r=0.7897 (43.6s)
+  bw=2                          : MAE=0.03595 r=0.9559 (50.4s)
+  bw=3                          : MAE=0.03690 r=0.9566 (48.4s)
+  bw=10                         : MAE=0.02776 r=0.9691 (53.4s)
+  FS_5pct                       : MAE=0.05626 r=0.9379 (29.4s)
+  FS_30pct                      : MAE=0.07989 r=0.7943 (89.5s)
+  FS_50pct                      : MAE=0.07688 r=0.8199 (129.6s)
+  No_FS(100%)                   : MAE=0.07131 r=0.8366 (226.7s)
+  S1=KL_S2=KL                   : MAE=0.07900 r=0.8242 (113.1s)
+  S1=Frob_S2=Frob               : MAE=0.07764 r=0.7918 (29.2s)
+  SingleStage_KL_bw5            : MAE=0.07442 r=0.8123 (204.3s)
+  SingleStage_Frob_bw5          : MAE=0.07949 r=0.7985 (53.1s)
+  SingleStage_KL_flat           : MAE=0.08581 r=0.7737 (270.6s)
+  SingleStage_Frob_flat         : MAE=0.10368 r=0.7764 (66.6s)
+
+Seed 7000
+  Full_bw5_FS15_FrobKL          : MAE=0.04389 r=0.9894 (72.1s)
+  bw=1_norm=True                : MAE=0.04610 r=0.9880 (70.4s)
+  bw=1_norm=False               : MAE=0.07750 r=0.7696 (76.8s)
+  bw=5_norm=False               : MAE=0.07719 r=0.7705 (69.7s)
+  bw=2                          : MAE=0.04559 r=0.9882 (67.5s)
+  bw=3                          : MAE=0.04569 r=0.9882 (68.9s)
+  bw=10                         : MAE=0.04534 r=0.9884 (87.2s)
+  FS_5pct                       : MAE=0.07471 r=0.9633 (37.5s)
+  FS_30pct                      : MAE=0.04384 r=0.9803 (115.9s)
+  FS_50pct                      : MAE=0.04466 r=0.9708 (176.5s)
+  No_FS(100%)                   : MAE=0.05190 r=0.9414 (297.7s)
+  S1=KL_S2=KL                   : MAE=0.05288 r=0.9839 (112.8s)
+  S1=Frob_S2=Frob               : MAE=0.05206 r=0.9809 (28.7s)
+  SingleStage_KL_bw5            : MAE=0.05330 r=0.9269 (193.8s)
+  SingleStage_Frob_bw5          : MAE=0.07209 r=0.8649 (48.9s)
+  SingleStage_KL_flat           : MAE=0.08525 r=0.7225 (165.0s)
+  SingleStage_Frob_flat         : MAE=0.11446 r=0.6591 (47.8s)
+
+Seed 8000
+  Full_bw5_FS15_FrobKL          : MAE=0.04516 r=0.9901 (39.8s)
+  bw=1_norm=True                : MAE=0.04536 r=0.9879 (43.7s)
+  bw=1_norm=False               : MAE=0.08699 r=0.7587 (37.6s)
+  bw=5_norm=False               : MAE=0.09045 r=0.7454 (46.1s)
+  bw=2                          : MAE=0.04606 r=0.9886 (43.3s)
+  bw=3                          : MAE=0.04461 r=0.9884 (40.1s)
+  bw=10                         : MAE=0.04707 r=0.9900 (51.7s)
+  FS_5pct                       : MAE=0.07465 r=0.9704 (24.4s)
+  FS_30pct                      : MAE=0.03716 r=0.9911 (71.4s)
+  FS_50pct                      : MAE=0.04102 r=0.9876 (115.8s)
+  No_FS(100%)                   : MAE=0.05075 r=0.9743 (347.3s)
+  S1=KL_S2=KL                   : MAE=0.05392 r=0.9866 (174.7s)
+  S1=Frob_S2=Frob               : MAE=0.05729 r=0.9826 (38.9s)
+  SingleStage_KL_bw5            : MAE=0.06736 r=0.9408 (341.4s)
+  SingleStage_Frob_bw5          : MAE=0.07418 r=0.8769 (47.2s)
+  SingleStage_KL_flat           : MAE=0.11447 r=0.6793 (136.7s)
+  SingleStage_Frob_flat         : MAE=0.13175 r=0.7092 (45.5s)
+
+Seed 9000
+  Full_bw5_FS15_FrobKL          : MAE=0.02523 r=0.9947 (40.0s)
+  bw=1_norm=True                : MAE=0.02332 r=0.9950 (28.6s)
+  bw=1_norm=False               : MAE=0.09354 r=0.8596 (29.1s)
+  bw=5_norm=False               : MAE=0.09389 r=0.8708 (32.3s)
+  bw=2                          : MAE=0.02374 r=0.9949 (29.6s)
+  bw=3                          : MAE=0.02273 r=0.9952 (33.4s)
+  bw=10                         : MAE=0.02923 r=0.9939 (37.3s)
+  FS_5pct                       : MAE=0.04917 r=0.9842 (21.0s)
+  FS_30pct                      : MAE=0.03270 r=0.9902 (59.3s)
+  FS_50pct                      : MAE=0.04860 r=0.9832 (94.1s)
+  No_FS(100%)                   : MAE=0.06223 r=0.9700 (193.0s)
+  S1=KL_S2=KL                   : MAE=0.02634 r=0.9954 (82.8s)
+  S1=Frob_S2=Frob               : MAE=0.04541 r=0.9787 (23.2s)
+  SingleStage_KL_bw5            : MAE=0.06168 r=0.9638 (166.4s)
+  SingleStage_Frob_bw5          : MAE=0.06770 r=0.9135 (50.5s)
+  SingleStage_KL_flat           : MAE=0.09928 r=0.8626 (157.7s)
+  SingleStage_Frob_flat         : MAE=0.12578 r=0.6828 (49.1s)
+
+============================================================
+=== Summary ===
+                       MAE_mean   MAE_std    r_mean   time_mean
+method                                                         
+Full_bw5_FS15_FrobKL   0.035729  0.008529  0.985347   54.420975
+bw=10                  0.035827  0.009523  0.986764   55.903140
+bw=3                   0.037400  0.009167  0.983460   46.093177
+bw=2                   0.037421  0.009131  0.983365   48.415845
+bw=1_norm=True         0.037723  0.009182  0.982037   49.627547
+FS_30pct               0.048964  0.018652  0.947459   91.218680
+S1=KL_S2=KL            0.049980  0.019840  0.955433  132.506072
+FS_50pct               0.054533  0.014689  0.946388  141.848724
+S1=Frob_S2=Frob        0.058413  0.012061  0.940752   36.625554
+FS_5pct                0.058707  0.015859  0.969824   28.957840
+No_FS(100%)            0.061425  0.009915  0.935052  286.375880
+SingleStage_KL_bw5     0.066773  0.009662  0.916125  244.656961
+SingleStage_Frob_bw5   0.074961  0.005542  0.869573   58.818259
+bw=5_norm=False        0.091058  0.012584  0.764486   47.305862
+bw=1_norm=False        0.091393  0.011191  0.762826   47.081815
+SingleStage_KL_flat    0.103021  0.019375  0.717482  201.278240
+SingleStage_Frob_flat  0.119503  0.010845  0.689259   51.675506

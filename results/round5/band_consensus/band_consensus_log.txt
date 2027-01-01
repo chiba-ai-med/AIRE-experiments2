@@ -1,0 +1,39 @@
+Loaded: 1232364 features, K=4
+
+============================================================
+Seed 5000
+  Standard C3     : MAE=0.03165 (325.3s)
+  BandCons uniform: MAE=0.13156 (711.2s)
+  BandCons weight : MAE=0.12657 (808.3s)
+
+============================================================
+Seed 6000
+  Standard C3     : MAE=0.01964 (375.5s)
+  BandCons uniform: MAE=0.12389 (582.1s)
+  BandCons weight : MAE=0.12244 (599.1s)
+
+============================================================
+Seed 7000
+  Standard C3     : MAE=0.01910 (430.7s)
+  BandCons uniform: MAE=0.12422 (602.9s)
+  BandCons weight : MAE=0.12283 (619.0s)
+
+============================================================
+Seed 8000
+  Standard C3     : MAE=0.03553 (492.3s)
+  BandCons uniform: MAE=0.15091 (659.5s)
+  BandCons weight : MAE=0.14775 (718.7s)
+
+============================================================
+Seed 9000
+  Standard C3     : MAE=0.02325 (468.4s)
+  BandCons uniform: MAE=0.12782 (641.5s)
+  BandCons weight : MAE=0.12889 (638.0s)
+
+============================================================
+=== Summary ===
+                   MAE_mean   MAE_std
+method                               
+Standard_C3        0.025835  0.007388
+BandCons_weighted  0.129696  0.010443
+BandCons_uniform   0.131680  0.011191

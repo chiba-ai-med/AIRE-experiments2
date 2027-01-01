@@ -1,0 +1,23 @@
+Loaded: 1232364 features, K=4
+
+============================================================
+Seed 7000
+
+[ConsFS+KL_5run]
+  NMF: 525.3s
+  Deconv MAE=0.02502
+  NNLS W recovery...
+  NNLS: 37.3s
+  Recon: mean r=0.9998, mean SCC=0.9967
+
+============================================================
+=== Summary by method × cell type ===
+        method        cell_type   mean_r  mean_SCC  mean_rel_frob
+ConsFS_KL_5run CD4_SP_thymocyte 0.999900  0.998379       0.013494
+ConsFS_KL_5run     DN_thymocyte 0.999989  0.999871       0.004557
+ConsFS_KL_5run     DP_thymocyte 0.999392  0.989332       0.033122
+ConsFS_KL_5run  Mature_Treg_GFP 0.999953  0.999118       0.009413
+
+=== Overall by method ===
+        method   mean_r    std_r  mean_SCC  mean_rel_frob
+ConsFS_KL_5run 0.999808 0.000261  0.996675       0.015146

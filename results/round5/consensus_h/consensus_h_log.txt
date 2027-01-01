@@ -1,0 +1,93 @@
+Loaded: 1232364 features, K=4
+
+============================================================
+Seed 5000
+============================================================
+  Running 10 initializations...
+  Done (1555.0s)
+  n_init= 1: best=C0_single            MAE=0.05758
+  n_init= 3: best=C1_best_of_n         MAE=0.03544
+  n_init= 5: best=C1_best_of_n         MAE=0.03544
+  n_init=10: best=C1_best_of_n         MAE=0.03544
+
+============================================================
+Seed 6000
+============================================================
+  Running 10 initializations...
+  Done (1332.7s)
+  n_init= 1: best=C0_single            MAE=0.07858
+  n_init= 3: best=C4_median            MAE=0.02875
+  n_init= 5: best=C6_trimmed_mean      MAE=0.02042
+  n_init=10: best=C4_median            MAE=0.01412
+
+============================================================
+Seed 7000
+============================================================
+  Running 10 initializations...
+  Done (1117.7s)
+  n_init= 1: best=C0_single            MAE=0.04351
+  n_init= 3: best=C1_best_of_n         MAE=0.01791
+  n_init= 5: best=C4_median            MAE=0.01031
+  n_init=10: best=C4_median            MAE=0.01050
+
+============================================================
+Seed 8000
+============================================================
+  Running 10 initializations...
+  Done (677.5s)
+  n_init= 1: best=C0_single            MAE=0.03907
+  n_init= 3: best=C11_bootstrap        MAE=0.02859
+  n_init= 5: best=C5_mean              MAE=0.02551
+  n_init=10: best=C1_best_of_n         MAE=0.01673
+
+============================================================
+Seed 9000
+============================================================
+  Running 10 initializations...
+  Done (1043.1s)
+  n_init= 1: best=C0_single            MAE=0.03398
+  n_init= 3: best=C1_best_of_n         MAE=0.02058
+  n_init= 5: best=C6_trimmed_mean      MAE=0.02065
+  n_init=10: best=C1_best_of_n         MAE=0.02682
+
+=== Final Summary ===
+           method  n_init  mean_MAE  std_MAE   mean_r
+        C0_single       1  0.050546 0.017966 0.945248
+     C1_best_of_n       3  0.030979 0.010991 0.993081
+        C4_median       3  0.031810 0.010139 0.989548
+  C6_trimmed_mean       3  0.031810 0.010139 0.989548
+          C5_mean       3  0.034721 0.009374 0.986874
+    C11_bootstrap       3  0.035294 0.008480 0.986120
+C7_geometric_mean       3  0.037544 0.010059 0.983093
+   C2_common_frob       3  0.038088 0.014312 0.987642
+     C3_common_kl       3  0.038088 0.014312 0.987642
+ C10_stability_wt       3  0.041553 0.009839 0.978255
+        C0_single       3  0.050546 0.017966 0.945248
+        C9_W_nnls       3  0.164962 0.027082 0.637543
+  C8_connectivity       3  0.216174 0.011112 0.831333
+        C4_median       5  0.023962 0.010174 0.994253
+    C11_bootstrap       5  0.024773 0.010846 0.995181
+  C6_trimmed_mean       5  0.024806 0.011101 0.995076
+          C5_mean       5  0.024905 0.011085 0.995187
+C7_geometric_mean       5  0.030234 0.012118 0.988141
+     C1_best_of_n       5  0.033875 0.015450 0.995315
+   C2_common_frob       5  0.038804 0.014636 0.978628
+     C3_common_kl       5  0.038804 0.014636 0.978628
+ C10_stability_wt       5  0.043891 0.008213 0.981159
+        C0_single       5  0.050546 0.017966 0.945248
+        C9_W_nnls       5  0.170389 0.026243 0.712912
+  C8_connectivity       5  0.195097 0.017747 0.865002
+        C4_median      10  0.025317 0.013551 0.995658
+   C2_common_frob      10  0.025818 0.010853 0.994790
+     C3_common_kl      10  0.025818 0.010853 0.994790
+  C6_trimmed_mean      10  0.026448 0.013212 0.996228
+          C5_mean      10  0.028235 0.012668 0.994991
+    C11_bootstrap      10  0.028269 0.012941 0.995154
+     C1_best_of_n      10  0.031192 0.017312 0.995904
+C7_geometric_mean      10  0.035826 0.013146 0.986099
+ C10_stability_wt      10  0.042857 0.008972 0.982803
+        C0_single      10  0.050546 0.017966 0.945248
+        C9_W_nnls      10  0.172634 0.015685 0.731295
+  C8_connectivity      10  0.189731 0.009732 0.867764
+
+Results saved to results/round5/consensus_h/consensus_h_results.csv

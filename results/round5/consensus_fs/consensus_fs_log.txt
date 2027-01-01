@@ -1,0 +1,39 @@
+Loaded: 1232364 features, K=4
+
+============================================================
+Seed 5000
+  Standard ConsC3     : MAE=0.03165 (567.7s)
+  ConsFS ConsC3       : MAE=0.03656 (789.6s, 184831 features)
+  ConsFS+Warm ConsC3  : MAE=0.03754 (691.2s, 184831 features)
+
+============================================================
+Seed 6000
+  Standard ConsC3     : MAE=0.01964 (390.0s)
+  ConsFS ConsC3       : MAE=0.03304 (611.4s, 184831 features)
+  ConsFS+Warm ConsC3  : MAE=0.03104 (635.8s, 184831 features)
+
+============================================================
+Seed 7000
+  Standard ConsC3     : MAE=0.01910 (417.7s)
+  ConsFS ConsC3       : MAE=0.04115 (676.8s, 184831 features)
+  ConsFS+Warm ConsC3  : MAE=0.02830 (765.7s, 184831 features)
+
+============================================================
+Seed 8000
+  Standard ConsC3     : MAE=0.03553 (409.2s)
+  ConsFS ConsC3       : MAE=0.04929 (672.5s, 184831 features)
+  ConsFS+Warm ConsC3  : MAE=0.04881 (761.7s, 184831 features)
+
+============================================================
+Seed 9000
+  Standard ConsC3     : MAE=0.02325 (440.9s)
+  ConsFS ConsC3       : MAE=0.01840 (626.6s, 184831 features)
+  ConsFS+Warm ConsC3  : MAE=0.01772 (622.5s, 184831 features)
+
+============================================================
+=== Summary ===
+                    MAE_mean   MAE_std    r_mean
+method                                          
+Standard_ConsC3     0.025835  0.007388  0.996827
+ConsFS_Warm_ConsC3  0.032683  0.011504  0.995275
+ConsFS_ConsC3       0.035686  0.011420  0.993299

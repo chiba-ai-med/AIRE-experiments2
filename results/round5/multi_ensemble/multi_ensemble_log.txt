@@ -1,0 +1,57 @@
+Loaded: 1232364 features, K=4
+
+============================================================
+Seed 5000
+  A_bw5_FrobKL             : MAE=0.03165 (415.6s)
+  B_bw10_FrobKL            : MAE=0.03291 (470.3s)
+  C_KL_bw5_single          : MAE=0.05751 (2149.5s)
+  D_bw5_KLKL               : MAE=0.03273 (1220.3s)
+  Ensemble_all        : MAE=0.03271
+  Ensemble_AB         : MAE=0.03209
+
+============================================================
+Seed 6000
+  A_bw5_FrobKL             : MAE=0.01964 (387.7s)
+  B_bw10_FrobKL            : MAE=0.01775 (491.4s)
+  C_KL_bw5_single          : MAE=0.02772 (2023.2s)
+  D_bw5_KLKL               : MAE=0.02243 (963.9s)
+  Ensemble_all        : MAE=0.01413
+  Ensemble_AB         : MAE=0.01828
+
+============================================================
+Seed 7000
+  A_bw5_FrobKL             : MAE=0.01910 (368.6s)
+  B_bw10_FrobKL            : MAE=0.01978 (387.5s)
+  C_KL_bw5_single          : MAE=0.02681 (1922.1s)
+  D_bw5_KLKL               : MAE=0.01991 (904.6s)
+  Ensemble_all        : MAE=0.01528
+  Ensemble_AB         : MAE=0.01940
+
+============================================================
+Seed 8000
+  A_bw5_FrobKL             : MAE=0.03553 (334.8s)
+  B_bw10_FrobKL            : MAE=0.03793 (377.3s)
+  C_KL_bw5_single          : MAE=0.03394 (1683.2s)
+  D_bw5_KLKL               : MAE=0.04226 (830.4s)
+  Ensemble_all        : MAE=0.03133
+  Ensemble_AB         : MAE=0.03657
+
+============================================================
+Seed 9000
+  A_bw5_FrobKL             : MAE=0.02325 (303.3s)
+  B_bw10_FrobKL            : MAE=0.01820 (349.6s)
+  C_KL_bw5_single          : MAE=0.05092 (1538.4s)
+  D_bw5_KLKL               : MAE=0.01914 (759.5s)
+  Ensemble_all        : MAE=0.02601
+  Ensemble_AB         : MAE=0.02038
+
+============================================================
+=== Summary ===
+                 MAE_mean   MAE_std
+method                             
+Ensemble_all     0.023893  0.008761
+B_bw10_FrobKL    0.025313  0.009425
+Ensemble_AB      0.025344  0.008390
+A_bw5_FrobKL     0.025835  0.007388
+D_bw5_KLKL       0.027294  0.009976
+C_KL_bw5_single  0.039380  0.014013
