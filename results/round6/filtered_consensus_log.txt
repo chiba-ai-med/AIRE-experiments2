@@ -1,0 +1,117 @@
+Loaded: 1232364 features, K=4
+Total runs: 50
+
+============================================================
+Seed 5000
+  All 50 runs done (2206.2s)
+  best_of_N          : MAE=0.06730
+  full_C3            : MAE=0.03645
+  full_C4            : MAE=0.04215
+  top20_C3            : MAE=0.03695 (n_keep=10)
+  top20_C4            : MAE=0.04265
+  top30_C3            : MAE=0.04181 (n_keep=15)
+  top30_C4            : MAE=0.04710
+  top50_C3            : MAE=0.04241 (n_keep=25)
+  top50_C4            : MAE=0.04760
+  top70_C3            : MAE=0.04054 (n_keep=35)
+  top70_C4            : MAE=0.04610
+  first5_C3           : MAE=0.03566
+  first10_C3          : MAE=0.03178
+  first15_C3          : MAE=0.03141
+  first20_C3          : MAE=0.03126
+
+============================================================
+Seed 6000
+  All 50 runs done (1864.8s)
+  best_of_N          : MAE=0.03852
+  full_C3            : MAE=0.02149
+  full_C4            : MAE=0.02091
+  top20_C3            : MAE=0.02184 (n_keep=10)
+  top20_C4            : MAE=0.02415
+  top30_C3            : MAE=0.02067 (n_keep=15)
+  top30_C4            : MAE=0.02185
+  top50_C3            : MAE=0.02190 (n_keep=25)
+  top50_C4            : MAE=0.02245
+  top70_C3            : MAE=0.02329 (n_keep=35)
+  top70_C4            : MAE=0.02241
+  first5_C3           : MAE=0.01912
+  first10_C3          : MAE=0.01954
+  first15_C3          : MAE=0.01513
+  first20_C3          : MAE=0.01477
+
+============================================================
+Seed 7000
+  All 50 runs done (1859.6s)
+  best_of_N          : MAE=0.02464
+  full_C3            : MAE=0.02282
+  full_C4            : MAE=0.02580
+  top20_C3            : MAE=0.02100 (n_keep=10)
+  top20_C4            : MAE=0.02415
+  top30_C3            : MAE=0.01734 (n_keep=15)
+  top30_C4            : MAE=0.02220
+  top50_C3            : MAE=0.02048 (n_keep=25)
+  top50_C4            : MAE=0.02539
+  top70_C3            : MAE=0.02121 (n_keep=35)
+  top70_C4            : MAE=0.02540
+  first5_C3           : MAE=0.01708
+  first10_C3          : MAE=0.01913
+  first15_C3          : MAE=0.02398
+  first20_C3          : MAE=0.02236
+
+============================================================
+Seed 8000
+  All 50 runs done (1869.8s)
+  best_of_N          : MAE=0.03001
+  full_C3            : MAE=0.02821
+  full_C4            : MAE=0.03056
+  top20_C3            : MAE=0.04102 (n_keep=10)
+  top20_C4            : MAE=0.04347
+  top30_C3            : MAE=0.04080 (n_keep=15)
+  top30_C4            : MAE=0.04343
+  top50_C3            : MAE=0.03294 (n_keep=25)
+  top50_C4            : MAE=0.03489
+  top70_C3            : MAE=0.03078 (n_keep=35)
+  top70_C4            : MAE=0.03267
+  first5_C3           : MAE=0.04099
+  first10_C3          : MAE=0.03545
+  first15_C3          : MAE=0.02918
+  first20_C3          : MAE=0.02793
+
+============================================================
+Seed 9000
+  All 50 runs done (1848.7s)
+  best_of_N          : MAE=0.01441
+  full_C3            : MAE=0.01393
+  full_C4            : MAE=0.01412
+  top20_C3            : MAE=0.01742 (n_keep=10)
+  top20_C4            : MAE=0.01706
+  top30_C3            : MAE=0.01562 (n_keep=15)
+  top30_C4            : MAE=0.01827
+  top50_C3            : MAE=0.01567 (n_keep=25)
+  top50_C4            : MAE=0.01595
+  top70_C3            : MAE=0.01190 (n_keep=35)
+  top70_C4            : MAE=0.01234
+  first5_C3           : MAE=0.01476
+  first10_C3          : MAE=0.02373
+  first15_C3          : MAE=0.02394
+  first20_C3          : MAE=0.01788
+
+============================================================
+=== Summary ===
+            MAE_mean   MAE_std
+method                        
+first20_C3  0.022840  0.006836
+full_C3     0.024581  0.008368
+first15_C3  0.024726  0.006280
+first5_C3   0.025524  0.011937
+top70_C3    0.025542  0.010750
+first10_C3  0.025925  0.007363
+top50_C3    0.026682  0.010831
+full_C4     0.026708  0.010559
+top30_C3    0.027249  0.012962
+top20_C3    0.027646  0.010581
+top70_C4    0.027783  0.012577
+top50_C4    0.029257  0.012315
+top20_C4    0.030293  0.012009
+top30_C4    0.030571  0.013564
+best_of_N   0.034975  0.020073

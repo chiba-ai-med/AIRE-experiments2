@@ -180,6 +180,36 @@ Round 4 の課題修正 + 真の consensus NMF 開発。最終的に RIPHAMMER �
 
 コード: `src/round5_*.py`, 結果: `results/round5/`, プロット: `plot/round5/` (8枚)
 
+### Round 6 (進行中)
+
+THUNDER に本気で勝つための大規模検証ラウンド。22 セクション構成。
+
+**完了した実験:**
+- THUNDER 実装監査: thundeR v0.0.6 ソース解析完了。`itter` = `NMF::nmf(nrun=...)`。デフォルト nrun=200。best-of-N を返す（consensus H ではない）
+- R4/R5 統合 (E1-E4): dev MAE=0.023 (E4_hier_avg), test MAE=0.029 (E1_avg)
+- Bugfix comparison: 両バグは非バグ。変更不要
+- THUNDER nrun sweep chr19 (5 seeds): nrun=200 で MAE=0.024。nrun 増加で単調改善
+- **THUNDER nrun sweep fullgenome (seed 5000)**: nrun=5 (0.039), nrun=10 (0.033), nrun=20 (0.034), **nrun=50 (0.035)**。nrun=10 以降改善なし。計算時間は 7 倍 (7.1h vs 1.1h) で精度同じ
+- RIPHAMMER nrun sweep (5 dev seeds): **n_runs=20 C3 (0.023) が最適**。30+ で劣化
+- Filtered consensus (5 dev seeds): first20_C3 (0.023) 最良。loss-based filtering 効果なし
+- Optimized ensemble (10 test seeds): Ensemble_all (0.028) 最良
+- RIPHAMMER n20 C3 test seeds (10 seeds): MAE=0.032 ± 0.018、wins 6/10 vs THUNDER nrun=5 (0.030)、p=0.92
+- **Adaptive ensemble (10 test seeds, 完了)**: 4 configs × 5 adaptive strategies。adapt_simple_avg MAE=0.029 (6/10 wins, p=0.85)。Oracle(最良config) MAE=0.022 (9/10 wins, **p=0.027**)
+- Calibration diagnostic (3 dev seeds): per-cell-type r > 0.996 だが系統的バイアスが MAE を押し上げ。DN cell type が最大誤差源
+
+**核心的発見:**
+1. THUNDER は全ゲノムで nrun を増やしても改善しない（chr19 とは逆）。nrun=50 (7.1h) と nrun=10 (1.6h) で同等精度
+2. RIPHAMMER adapt_simple_avg (0.029) は THUNDER nrun=5 (0.030) を僅差で上回るが統計的有意差なし
+3. Oracle (各 seed で最良の config を選択) は有意に THUNDER を上回る (0.022 vs 0.030, **p=0.027**)。ポテンシャルはあるが ground truth なしの config 選択が課題
+4. seed 12000 が一貫したウィークポイント。adapt_stability のみが正しく R4_bw1 を選択 (0.030)
+5. MAE floor の原因: 高い per-cell-type r (>0.996) にもかかわらず、cell-type 特異的な系統的バイアス (特に DN) が MAE=0.03 の floor を形成
+
+**進行中の実験:**
+- THUNDER nrun sweep fullgenome seeds 6000-9000 (各 nrun=5,10,20,50): seed 6000 nrun=10 実行中
+- THUNDER R 20 seeds (20000-39000) nrun=1,5: 37/40 rows 完了
+
+コード: `src/round6_*.py`, 結果: `results/round6/`, プロット: `plot/round6/` (8枚)
+
 ## Migration from AIRE-experiments
 
 AIRE-experiments から引き継ぐもの:

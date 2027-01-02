@@ -1,0 +1,66 @@
+Loaded: 1232364 features, K=4
+
+============================================================
+Seed 5000
+  Mixtures: X=(1232364, 20), true_H=(20, 4)
+  Overall: MAE=0.0313, r=0.9746 (788.4s)
+  Per-cell-type:
+          CD4_SP: MAE=0.0208 bias=+0.0204 r=0.9966 true_mean=0.259 pred_mean=0.239
+              DN: MAE=0.0587 bias=-0.0587 r=0.9968 true_mean=0.181 pred_mean=0.239
+              DP: MAE=0.0293 bias=+0.0287 r=0.9962 true_mean=0.289 pred_mean=0.260
+        Treg_GFP: MAE=0.0162 bias=+0.0095 r=0.9964 true_mean=0.271 pred_mean=0.261
+  Per-sample MAE: worst=sample[6] (MAE=0.0512)
+    true: [0.113 0.344 0.172 0.37 ]
+    pred: [0.095 0.446 0.122 0.336]
+  Fraction-error correlation:
+          CD4_SP: r(true_frac, |error|) = 0.045
+              DN: r(true_frac, |error|) = 0.924
+              DP: r(true_frac, |error|) = -0.502
+        Treg_GFP: r(true_frac, |error|) = 0.474
+
+============================================================
+Seed 6000
+  Mixtures: X=(1232364, 20), true_H=(20, 4)
+  Overall: MAE=0.1510, r=0.2467 (780.7s)
+  Per-cell-type:
+          CD4_SP: MAE=0.1779 bias=+0.0013 r=-0.2878 true_mean=0.231 pred_mean=0.230
+              DN: MAE=0.1809 bias=+0.0629 r=0.0638 true_mean=0.281 pred_mean=0.218
+              DP: MAE=0.0256 bias=-0.0249 r=0.9986 true_mean=0.252 pred_mean=0.277
+        Treg_GFP: MAE=0.2197 bias=-0.0392 r=-0.4620 true_mean=0.235 pred_mean=0.275
+  Per-sample MAE: worst=sample[4] (MAE=0.3413)
+    true: [0.128 0.715 0.098 0.059]
+    pred: [0.045 0.115 0.108 0.732]
+  Fraction-error correlation:
+          CD4_SP: r(true_frac, |error|) = 0.334
+              DN: r(true_frac, |error|) = 0.641
+              DP: r(true_frac, |error|) = 0.765
+        Treg_GFP: r(true_frac, |error|) = -0.250
+
+============================================================
+Seed 7000
+  Mixtures: X=(1232364, 20), true_H=(20, 4)
+  Overall: MAE=0.0224, r=0.9875 (816.1s)
+  Per-cell-type:
+          CD4_SP: MAE=0.0358 bias=+0.0357 r=0.9976 true_mean=0.273 pred_mean=0.238
+              DN: MAE=0.0191 bias=-0.0101 r=0.9967 true_mean=0.260 pred_mean=0.270
+              DP: MAE=0.0201 bias=-0.0132 r=0.9984 true_mean=0.216 pred_mean=0.229
+        Treg_GFP: MAE=0.0144 bias=-0.0124 r=0.9982 true_mean=0.250 pred_mean=0.263
+  Per-sample MAE: worst=sample[11] (MAE=0.0374)
+    true: [0.348 0.07  0.516 0.066]
+    pred: [0.292 0.052 0.59  0.065]
+  Fraction-error correlation:
+          CD4_SP: r(true_frac, |error|) = 0.767
+              DN: r(true_frac, |error|) = 0.482
+              DP: r(true_frac, |error|) = 0.866
+        Treg_GFP: r(true_frac, |error|) = 0.714
+
+============================================================
+SUMMARY
+                mae   mae_std      bias  bias_std         r
+cell_type                                                  
+DN         0.086237  0.084364 -0.001964  0.061189  0.685743
+Treg_GFP   0.083436  0.118005 -0.014039  0.024407  0.510903
+CD4_SP     0.078168  0.086660  0.019143  0.017274  0.568768
+DP         0.025007  0.004642 -0.003140  0.028225  0.997732
+
+Saved: results/round6/calibration/calibration_diagnostic.csv

@@ -176,7 +176,7 @@ def stability_based(X, distances, K, n_runs=5, seed=42, method="multiband",
 
 def select_features(scores, distances, top_fraction=0.15,
                     scope="global", per_component_scores=None,
-                    eligible_mask=None):
+                    eligible_mask=None, bandwidth=1):
     """Select top features based on scores.
 
     Parameters
@@ -190,6 +190,7 @@ def select_features(scores, distances, top_fraction=0.15,
         "per_band_component" : per band × component selection
     per_component_scores : (N, K) for per_band_component scope
     eligible_mask : (N,) boolean, pre-filter (e.g. from filter_low_count)
+    bandwidth : int, distance grouping bandwidth (must match NMF bandwidth)
     """
     N = len(scores)
     selected = np.zeros(N, dtype=bool)
@@ -197,39 +198,71 @@ def select_features(scores, distances, top_fraction=0.15,
     if eligible_mask is not None:
         scores = scores.copy()
         scores[~eligible_mask] = -np.inf
+        n_eligible = eligible_mask.sum()
+    else:
+        n_eligible = N
 
     if scope == "global":
         n_select = max(1, int(N * top_fraction))
+        if eligible_mask is not None:
+            n_select = min(n_select, n_eligible)
         top_idx = np.argsort(scores)[::-1][:n_select]
         selected[top_idx] = True
 
     elif scope == "per_band":
-        unique_d = np.unique(distances)
-        for d in unique_d:
-            mask = distances == d
-            n_band = mask.sum()
+        band_indices = _group_features_by_band(distances, bandwidth)
+        for band_key, idx in band_indices.items():
+            n_band = len(idx)
             n_select = max(1, int(n_band * top_fraction))
-            band_scores = scores[mask]
-            band_idx = np.where(mask)[0]
+            if eligible_mask is not None:
+                n_eligible_band = eligible_mask[idx].sum()
+                n_select = min(n_select, n_eligible_band) if n_eligible_band > 0 else 0
+            if n_select == 0:
+                continue
+            band_scores = scores[idx]
             top = np.argsort(band_scores)[::-1][:n_select]
-            selected[band_idx[top]] = True
+            selected[idx[top]] = True
 
     elif scope == "per_band_component":
         if per_component_scores is None:
             raise ValueError("per_component_scores required for per_band_component scope")
         K = per_component_scores.shape[1]
-        unique_d = np.unique(distances)
-        for d in unique_d:
-            mask = distances == d
-            n_band = mask.sum()
+        band_indices = _group_features_by_band(distances, bandwidth)
+        for band_key, idx in band_indices.items():
+            n_band = len(idx)
             n_per_comp = max(1, int(n_band * top_fraction / K))
-            band_idx = np.where(mask)[0]
+            if eligible_mask is not None:
+                n_eligible_band = eligible_mask[idx].sum()
+                n_per_comp = min(n_per_comp, n_eligible_band) if n_eligible_band > 0 else 0
+            if n_per_comp == 0:
+                continue
             for k in range(K):
-                comp_scores = per_component_scores[mask, k]
+                comp_scores = per_component_scores[idx, k]
                 top = np.argsort(comp_scores)[::-1][:n_per_comp]
-                selected[band_idx[top]] = True
+                selected[idx[top]] = True
 
     return selected
+
+
+def _group_features_by_band(distances, bandwidth):
+    """Group feature indices by distance band, matching NMF band grouping."""
+    if bandwidth <= 1:
+        band_indices = {}
+        for d in np.unique(distances):
+            idx = np.where(distances == d)[0]
+            band_indices[d] = idx
+        return band_indices
+    d_max = distances.max()
+    band_indices = {}
+    b = 0
+    while b * bandwidth <= d_max:
+        lo = b * bandwidth
+        hi = lo + bandwidth
+        idx = np.where((distances >= lo) & (distances < hi))[0]
+        if len(idx) > 0:
+            band_indices[b] = idx
+        b += 1
+    return band_indices
 
 
 def filter_low_count(X, min_total=None, min_nonzero_samples=None):

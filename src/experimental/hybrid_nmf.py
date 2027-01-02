@@ -24,17 +24,18 @@ class TwoStageNMF:
     """
 
     def __init__(self, n_components=4, beta=2.0, stage1_beta=None,
-                 stage2_beta=None, max_iter=500,
+                 stage2_beta=None, max_iter=500, stage1_max_iter=None,
                  random_state=42, normalize_h=True, normalize_bands=True,
                  fs_method="entropy", fs_scope="per_band",
                  fs_fraction=0.15, fs_min_total=None,
                  stage2_init="warm", stage2_renormalize=True,
-                 bandwidth=1):
+                 bandwidth=1, fs_bandwidth=None):
         self.n_components = n_components
         self.beta = beta
         self.stage1_beta = stage1_beta if stage1_beta is not None else beta
         self.stage2_beta = stage2_beta if stage2_beta is not None else beta
         self.max_iter = max_iter
+        self.stage1_max_iter = stage1_max_iter if stage1_max_iter is not None else min(200, max_iter)
         self.random_state = random_state
         self.normalize_h = normalize_h
         self.normalize_bands = normalize_bands
@@ -45,6 +46,7 @@ class TwoStageNMF:
         self.stage2_init = stage2_init
         self.stage2_renormalize = stage2_renormalize
         self.bandwidth = bandwidth
+        self.fs_bandwidth = fs_bandwidth if fs_bandwidth is not None else bandwidth
         self.W_bands_ = None
         self.H_ = None
         self.selected_features_ = None
@@ -61,7 +63,7 @@ class TwoStageNMF:
             print("[Stage 1] Initial NMF...", flush=True)
         stage1 = BetaMultibandNMF(
             n_components=K, beta=self.stage1_beta,
-            max_iter=min(200, self.max_iter),
+            max_iter=self.stage1_max_iter,
             random_state=self.random_state,
             normalize_h=self.normalize_h,
             normalize_bands=self.normalize_bands,
@@ -103,6 +105,7 @@ class TwoStageNMF:
             distances, top_fraction=self.fs_fraction,
             scope=self.fs_scope,
             per_component_scores=per_component_scores,
+            bandwidth=self.fs_bandwidth,
         )
         self.selected_features_ = selected
 
@@ -258,7 +261,8 @@ class HybridNMF:
                 per_comp = np.abs(W_pre) * np.mean(H_pre, axis=1)[np.newaxis, :]
 
             selected = select_features(
-                scores, distances, self.fs_fraction, self.fs_scope, per_comp
+                scores, distances, self.fs_fraction, self.fs_scope, per_comp,
+                bandwidth=self.fs_bandwidth,
             )
             self.selected_features_ = selected
             X_sel = X_work[selected]

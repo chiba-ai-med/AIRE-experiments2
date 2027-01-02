@@ -1,0 +1,90 @@
+
+============================================================
+Seed 10000
+  A_bw5_FrobKL             : MAE=0.03962 (323.5s)
+  B_bw10_FrobKL            : MAE=0.03795 (372.5s)
+  C_KL_bw5_single          : MAE=0.05912 (1776.4s)
+  D_bw5_KLKL               : MAE=0.03253 (913.1s)
+  Ensemble_all        : MAE=0.03877
+  Ensemble_AB         : MAE=0.03866
+
+============================================================
+Seed 11000
+  A_bw5_FrobKL             : MAE=0.01294 (355.3s)
+  B_bw10_FrobKL            : MAE=0.01406 (373.2s)
+  C_KL_bw5_single          : MAE=0.05097 (1753.3s)
+  D_bw5_KLKL               : MAE=0.01375 (930.7s)
+  Ensemble_all        : MAE=0.01503
+  Ensemble_AB         : MAE=0.01327
+
+============================================================
+Seed 12000
+  A_bw5_FrobKL             : MAE=0.06425 (368.2s)
+  B_bw10_FrobKL            : MAE=0.06296 (397.1s)
+  C_KL_bw5_single          : MAE=0.02616 (1763.4s)
+  D_bw5_KLKL               : MAE=0.05487 (961.2s)
+  Ensemble_all        : MAE=0.04860
+  Ensemble_AB         : MAE=0.06354
+
+============================================================
+Seed 13000
+  A_bw5_FrobKL             : MAE=0.01893 (366.2s)
+  B_bw10_FrobKL            : MAE=0.01758 (440.7s)
+  C_KL_bw5_single          : MAE=0.05724 (1914.9s)
+  D_bw5_KLKL               : MAE=0.02101 (979.2s)
+  Ensemble_all        : MAE=0.01712
+  Ensemble_AB         : MAE=0.01814
+
+============================================================
+Seed 14000
+  A_bw5_FrobKL             : MAE=0.01668 (330.4s)
+  B_bw10_FrobKL            : MAE=0.01807 (372.4s)
+  C_KL_bw5_single          : MAE=0.04335 (1985.1s)
+  D_bw5_KLKL               : MAE=0.02009 (961.7s)
+  Ensemble_all        : MAE=0.01977
+  Ensemble_AB         : MAE=0.01731
+
+============================================================
+Seed 15000
+  A_bw5_FrobKL             : MAE=0.03200 (318.8s)
+  B_bw10_FrobKL            : MAE=0.03491 (369.1s)
+  C_KL_bw5_single          : MAE=0.02232 (2081.1s)
+  D_bw5_KLKL               : MAE=0.03100 (1086.8s)
+  Ensemble_all        : MAE=0.02424
+  Ensemble_AB         : MAE=0.03342
+
+============================================================
+Seed 16000
+  A_bw5_FrobKL             : MAE=0.03914 (373.0s)
+  B_bw10_FrobKL            : MAE=0.04422 (404.4s)
+  C_KL_bw5_single          : MAE=0.03016 (1925.3s)
+  D_bw5_KLKL               : MAE=0.04181 (1010.9s)
+  Ensemble_all        : MAE=0.03124
+  Ensemble_AB         : MAE=0.04166
+
+============================================================
+Seed 17000
+  A_bw5_FrobKL             : MAE=0.05338 (386.0s)
+  B_bw10_FrobKL            : MAE=0.05262 (420.9s)
+  C_KL_bw5_single          : MAE=0.04344 (1969.4s)
+  D_bw5_KLKL               : MAE=0.05343 (966.7s)
+  Ensemble_all        : MAE=0.03942
+  Ensemble_AB         : MAE=0.05296
+
+============================================================
+Seed 18000
+  A_bw5_FrobKL             : MAE=0.03855 (316.2s)
+  B_bw10_FrobKL            : MAE=0.03865 (349.5s)
+  C_KL_bw5_single          : MAE=0.04974 (1573.8s)
+  D_bw5_KLKL               : MAE=0.03646 (818.5s)
+  Ensemble_all        : MAE=0.03269
+  Ensemble_AB         : MAE=0.03859
+
+============================================================
+Seed 19000
+  A_bw5_FrobKL             : MAE=0.01706 (315.9s)
+  B_bw10_FrobKL            : MAE=0.01811 (356.4s)
+  C_KL_bw5_single          : MAE=0.04098 (1544.1s)
+  D_bw5_KLKL               : MAE=0.02064 (762.4s)
+  Ensemble_all        : MAE=0.01308
+  Ensemble_AB         : MAE=0.01739

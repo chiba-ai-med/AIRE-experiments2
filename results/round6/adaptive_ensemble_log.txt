@@ -1,0 +1,175 @@
+Loaded: 1232364 features, K=4
+
+============================================================
+Seed 10000
+  Config: R5_bw5
+    C3 MAE=0.04315 (636.8s)
+  Config: R4_bw1
+    C3 MAE=0.04385 (223.2s)
+  Config: bw10_FrobKL
+    C3 MAE=0.03734 (355.0s)
+  Config: bw5_KLKL
+    C3 MAE=0.03238 (758.7s)
+  adapt_loss_select -> bw10_FrobKL, MAE=0.03734
+  adapt_recon_wavg MAE=0.03722
+  adapt_agreement -> bw5_KLKL, MAE=0.03238
+  adapt_stability -> R4_bw1, MAE=0.04385
+  adapt_simple_avg MAE=0.03555
+
+============================================================
+Seed 11000
+  Config: R5_bw5
+    C3 MAE=0.01037 (622.0s)
+  Config: R4_bw1
+    C3 MAE=0.03937 (216.4s)
+  Config: bw10_FrobKL
+    C3 MAE=0.01479 (351.9s)
+  Config: bw5_KLKL
+    C3 MAE=0.01385 (753.1s)
+  adapt_loss_select -> bw10_FrobKL, MAE=0.01479
+  adapt_recon_wavg MAE=0.01287
+  adapt_agreement -> bw10_FrobKL, MAE=0.01479
+  adapt_stability -> R4_bw1, MAE=0.03937
+  adapt_simple_avg MAE=0.01418
+
+============================================================
+Seed 12000
+  Config: R5_bw5
+    C3 MAE=0.06159 (630.7s)
+  Config: R4_bw1
+    C3 MAE=0.02998 (219.1s)
+  Config: bw10_FrobKL
+    C3 MAE=0.06273 (347.4s)
+  Config: bw5_KLKL
+    C3 MAE=0.05478 (743.3s)
+  adapt_loss_select -> R5_bw5, MAE=0.06159
+  adapt_recon_wavg MAE=0.05678
+  adapt_agreement -> bw5_KLKL, MAE=0.05478
+  adapt_stability -> R4_bw1, MAE=0.02998
+  adapt_simple_avg MAE=0.05133
+
+============================================================
+Seed 13000
+  Config: R5_bw5
+    C3 MAE=0.01073 (608.6s)
+  Config: R4_bw1
+    C3 MAE=0.02653 (218.4s)
+  Config: bw10_FrobKL
+    C3 MAE=0.01757 (342.9s)
+  Config: bw5_KLKL
+    C3 MAE=0.02099 (780.9s)
+  adapt_loss_select -> bw10_FrobKL, MAE=0.01757
+  adapt_recon_wavg MAE=0.01242
+  adapt_agreement -> bw10_FrobKL, MAE=0.01757
+  adapt_stability -> R4_bw1, MAE=0.02653
+  adapt_simple_avg MAE=0.01300
+
+============================================================
+Seed 14000
+  Config: R5_bw5
+    C3 MAE=0.01767 (632.9s)
+  Config: R4_bw1
+    C3 MAE=0.03712 (217.6s)
+  Config: bw10_FrobKL
+    C3 MAE=0.01830 (344.8s)
+  Config: bw5_KLKL
+    C3 MAE=0.02035 (754.4s)
+  adapt_loss_select -> R5_bw5, MAE=0.01767
+  adapt_recon_wavg MAE=0.01802
+  adapt_agreement -> bw5_KLKL, MAE=0.02035
+  adapt_stability -> R4_bw1, MAE=0.03712
+  adapt_simple_avg MAE=0.01982
+
+============================================================
+Seed 15000
+  Config: R5_bw5
+    C3 MAE=0.02799 (615.2s)
+  Config: R4_bw1
+    C3 MAE=0.01949 (213.5s)
+  Config: bw10_FrobKL
+    C3 MAE=0.03427 (341.5s)
+  Config: bw5_KLKL
+    C3 MAE=0.03088 (749.5s)
+  adapt_loss_select -> bw10_FrobKL, MAE=0.03427
+  adapt_recon_wavg MAE=0.02956
+  adapt_agreement -> bw5_KLKL, MAE=0.03088
+  adapt_stability -> R4_bw1, MAE=0.01949
+  adapt_simple_avg MAE=0.02583
+
+============================================================
+Seed 16000
+  Config: R5_bw5
+    C3 MAE=0.03817 (608.9s)
+  Config: R4_bw1
+    C3 MAE=0.01820 (217.9s)
+  Config: bw10_FrobKL
+    C3 MAE=0.04322 (337.7s)
+  Config: bw5_KLKL
+    C3 MAE=0.04154 (747.6s)
+  adapt_loss_select -> bw10_FrobKL, MAE=0.04322
+  adapt_recon_wavg MAE=0.03774
+  adapt_agreement -> bw5_KLKL, MAE=0.04154
+  adapt_stability -> R4_bw1, MAE=0.01820
+  adapt_simple_avg MAE=0.03428
+
+============================================================
+Seed 17000
+  Config: R5_bw5
+    C3 MAE=0.04611 (608.4s)
+  Config: R4_bw1
+    C3 MAE=0.03482 (213.1s)
+  Config: bw10_FrobKL
+    C3 MAE=0.05212 (327.9s)
+  Config: bw5_KLKL
+    C3 MAE=0.05319 (745.6s)
+  adapt_loss_select -> bw10_FrobKL, MAE=0.05212
+  adapt_recon_wavg MAE=0.04861
+  adapt_agreement -> R5_bw5, MAE=0.04611
+  adapt_stability -> R4_bw1, MAE=0.03482
+  adapt_simple_avg MAE=0.04500
+
+============================================================
+Seed 18000
+  Config: R5_bw5
+    C3 MAE=0.04875 (600.9s)
+  Config: R4_bw1
+    C3 MAE=0.03462 (212.4s)
+  Config: bw10_FrobKL
+    C3 MAE=0.03961 (329.3s)
+  Config: bw5_KLKL
+    C3 MAE=0.03669 (736.3s)
+  adapt_loss_select -> bw10_FrobKL, MAE=0.03961
+  adapt_recon_wavg MAE=0.04159
+  adapt_agreement -> bw5_KLKL, MAE=0.03669
+  adapt_stability -> R4_bw1, MAE=0.03462
+  adapt_simple_avg MAE=0.03890
+
+============================================================
+Seed 19000
+  Config: R5_bw5
+    C3 MAE=0.01508 (596.8s)
+  Config: R4_bw1
+    C3 MAE=0.02325 (215.0s)
+  Config: bw10_FrobKL
+    C3 MAE=0.01882 (325.9s)
+  Config: bw5_KLKL
+    C3 MAE=0.02102 (740.0s)
+  adapt_loss_select -> bw10_FrobKL, MAE=0.01882
+  adapt_recon_wavg MAE=0.01524
+  adapt_agreement -> bw5_KLKL, MAE=0.02102
+  adapt_stability -> R4_bw1, MAE=0.02325
+  adapt_simple_avg MAE=0.01422
+
+============================================================
+=== Summary ===
+                   MAE_mean   MAE_std   n
+method                                   
+adapt_simple_avg   0.029212  0.013790  10
+R4_bw1             0.030724  0.008673  10
+adapt_stability    0.030724  0.008673  10
+adapt_loss_wavg    0.031005  0.015859  10
+adapt_agreement    0.031609  0.013298  10
+R5_bw5             0.031961  0.018092  10
+bw5_KLKL           0.032566  0.014086  10
+adapt_loss_select  0.033699  0.016167  10
+bw10_FrobKL        0.033876  0.016322  10

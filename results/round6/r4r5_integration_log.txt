@@ -1,0 +1,144 @@
+Loaded: 1232364 features, K=4
+
+============================================================
+Seed 5000
+  Running R4 model (bw=1, fs=0.30, 5 restarts)...
+    R4 best-of-N  : MAE=0.03544
+    R4 trimmed    : MAE=0.04188
+  Running R5 model (bw=5, fs=0.15, 10 restarts)...
+    R5 C3         : MAE=0.03165
+  Running integration methods...
+    E1_avg              : MAE=0.03123
+    E2_w00              : MAE=0.03165
+    E2_w01              : MAE=0.03146
+    E2_w02              : MAE=0.03128
+    E2_w03              : MAE=0.03111
+    E2_w04              : MAE=0.03109
+    E2_w05              : MAE=0.03123
+    E2_w06              : MAE=0.03162
+    E2_w07              : MAE=0.03226
+    E2_w08              : MAE=0.03311
+    E2_w09              : MAE=0.03414
+    E2_w10              : MAE=0.03544
+    E3_pooled_median    : MAE=0.03466
+    E3_pooled_trimmed   : MAE=0.03341
+    E4_hier_avg         : MAE=0.03503
+
+============================================================
+Seed 6000
+  Running R4 model (bw=1, fs=0.30, 5 restarts)...
+    R4 best-of-N  : MAE=0.05905
+    R4 trimmed    : MAE=0.02042
+  Running R5 model (bw=5, fs=0.15, 10 restarts)...
+    R5 C3         : MAE=0.01964
+  Running integration methods...
+    E1_avg              : MAE=0.03670
+    E2_w00              : MAE=0.01964
+    E2_w01              : MAE=0.02232
+    E2_w02              : MAE=0.02550
+    E2_w03              : MAE=0.02894
+    E2_w04              : MAE=0.03266
+    E2_w05              : MAE=0.03670
+    E2_w06              : MAE=0.04103
+    E2_w07              : MAE=0.04546
+    E2_w08              : MAE=0.04995
+    E2_w09              : MAE=0.05450
+    E2_w10              : MAE=0.05905
+    E3_pooled_median    : MAE=0.01758
+    E3_pooled_trimmed   : MAE=0.01553
+    E4_hier_avg         : MAE=0.01298
+
+============================================================
+Seed 7000
+  Running R4 model (bw=1, fs=0.30, 5 restarts)...
+    R4 best-of-N  : MAE=0.01791
+    R4 trimmed    : MAE=0.01252
+  Running R5 model (bw=5, fs=0.15, 10 restarts)...
+    R5 C3         : MAE=0.01910
+  Running integration methods...
+    E1_avg              : MAE=0.01421
+    E2_w00              : MAE=0.01910
+    E2_w01              : MAE=0.01762
+    E2_w02              : MAE=0.01641
+    E2_w03              : MAE=0.01537
+    E2_w04              : MAE=0.01456
+    E2_w05              : MAE=0.01421
+    E2_w06              : MAE=0.01425
+    E2_w07              : MAE=0.01459
+    E2_w08              : MAE=0.01531
+    E2_w09              : MAE=0.01648
+    E2_w10              : MAE=0.01791
+    E3_pooled_median    : MAE=0.01391
+    E3_pooled_trimmed   : MAE=0.01405
+    E4_hier_avg         : MAE=0.01309
+
+============================================================
+Seed 8000
+  Running R4 model (bw=1, fs=0.30, 5 restarts)...
+    R4 best-of-N  : MAE=0.03015
+    R4 trimmed    : MAE=0.02856
+  Running R5 model (bw=5, fs=0.15, 10 restarts)...
+    R5 C3         : MAE=0.03553
+  Running integration methods...
+    E1_avg              : MAE=0.03250
+    E2_w00              : MAE=0.03553
+    E2_w01              : MAE=0.03486
+    E2_w02              : MAE=0.03426
+    E2_w03              : MAE=0.03366
+    E2_w04              : MAE=0.03307
+    E2_w05              : MAE=0.03250
+    E2_w06              : MAE=0.03195
+    E2_w07              : MAE=0.03144
+    E2_w08              : MAE=0.03095
+    E2_w09              : MAE=0.03053
+    E2_w10              : MAE=0.03015
+    E3_pooled_median    : MAE=0.03354
+    E3_pooled_trimmed   : MAE=0.03124
+    E4_hier_avg         : MAE=0.03129
+
+============================================================
+Seed 9000
+  Running R4 model (bw=1, fs=0.30, 5 restarts)...
+    R4 best-of-N  : MAE=0.02682
+    R4 trimmed    : MAE=0.02065
+  Running R5 model (bw=5, fs=0.15, 10 restarts)...
+    R5 C3         : MAE=0.02325
+  Running integration methods...
+    E1_avg              : MAE=0.01510
+    E2_w00              : MAE=0.02325
+    E2_w01              : MAE=0.02107
+    E2_w02              : MAE=0.01903
+    E2_w03              : MAE=0.01723
+    E2_w04              : MAE=0.01600
+    E2_w05              : MAE=0.01510
+    E2_w06              : MAE=0.01526
+    E2_w07              : MAE=0.01743
+    E2_w08              : MAE=0.02030
+    E2_w09              : MAE=0.02343
+    E2_w10              : MAE=0.02682
+    E3_pooled_median    : MAE=0.01951
+    E3_pooled_trimmed   : MAE=0.02268
+    E4_hier_avg         : MAE=0.02062
+
+============================================================
+=== Summary ===
+                   MAE_mean   MAE_std
+method                               
+E4_hier_avg        0.022602  0.010208
+E3_pooled_trimmed  0.023381  0.008823
+E3_pooled_median   0.023839  0.009586
+R4_trimmed         0.024806  0.011101
+E2_w03             0.025264  0.008373
+E2_w02             0.025295  0.007655
+E2_w01             0.025463  0.007332
+E2_w04             0.025476  0.009350
+E2_w00             0.025835  0.007388
+R5_C3              0.025835  0.007388
+E1_avg             0.025947  0.010511
+E2_w05             0.025947  0.010511
+E2_w06             0.026823  0.011649
+E2_w07             0.028235  0.012511
+E2_w08             0.029924  0.013403
+E2_w09             0.031818  0.014380
+R4_bestofN         0.033875  0.015450
+E2_w10             0.033875  0.015450
