@@ -1,0 +1,37 @@
+Loaded: 1232364 features, K=4
+
+============================================================
+Seed 5000
+  none                 THUNDER_R_nrun1: MAE=0.03852 r=0.9893 (1185.2s)
+  none                 THUNDER_R_nrun5: MAE=0.04873 r=0.9921 (3139.2s)
+  poisson_100          THUNDER_R_nrun1: MAE=0.35291 r=0.1943 (683.4s)
+    THUNDER FAILED (exit 1)
+      Error: NMF::nmf - 5/5 fit(s) threw an error.
+      # Error(s) thrown:
+        - run #1: non-conformable arrays
+      Timing stopped at: 11.41 0.02 11.43
+      Execution halted
+    THUNDER FAILED (exit 1)
+      
+      Error in cons != .consold : non-conformable arrays
+      Calls: <Anonymous> ... run -> run -> .local -> run -> run -> .local -> stopFun
+      Timing stopped at: 2.106 0 2.106
+      Execution halted
+  poisson_10           THUNDER_R_nrun5: MAE=0.30868 r=0.4511 (797.2s)
+  poisson_1            THUNDER_R_nrun1: MAE=0.33994 r=0.2618 (84.7s)
+  poisson_1            THUNDER_R_nrun5: MAE=0.34577 r=0.2298 (184.5s)
+  gaussian_30          THUNDER_R_nrun1: MAE=0.13446 r=0.8336 (1511.9s)
+  gaussian_30          THUNDER_R_nrun5: MAE=0.12384 r=0.9176 (3025.4s)
+  gaussian_20          THUNDER_R_nrun1: MAE=0.17254 r=0.6382 (1264.0s)
+  gaussian_20          THUNDER_R_nrun5: MAE=0.15821 r=0.6904 (3727.7s)
+  gaussian_10          THUNDER_R_nrun1: MAE=0.27283 r=0.2682 (984.0s)
+  gaussian_10          THUNDER_R_nrun5: MAE=0.24034 r=0.3187 (3792.5s)
+  zero_inflation_0.1   THUNDER_R_nrun1: MAE=0.17252 r=0.3519 (1189.4s)
+  zero_inflation_0.1   THUNDER_R_nrun5: MAE=0.14995 r=0.3866 (3249.1s)
+  zero_inflation_0.3   THUNDER_R_nrun1: MAE=0.19096 r=0.2408 (896.8s)
+  zero_inflation_0.3   THUNDER_R_nrun5: MAE=0.20661 r=0.2684 (2590.7s)
+  zero_inflation_0.5   THUNDER_R_nrun1: MAE=0.20906 r=0.3462 (900.2s)
+  zero_inflation_0.5   THUNDER_R_nrun5: MAE=0.25543 r=0.2068 (2440.8s)
+
+============================================================
+Seed 6000

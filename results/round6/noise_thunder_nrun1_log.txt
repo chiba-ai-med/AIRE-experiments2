@@ -1,0 +1,40 @@
+Loaded: 1232364 features, K=4
+
+============================================================
+Seed 5000
+    THUNDER FAILED (exit 1)
+       22. │   └─rlang:::signal_abort(cnd, .file)
+       23. │     └─base::signalCondition(cnd)
+       24. └─dplyr (local) `<fn>`(`<dpl:::__>`)
+       25.   └─rlang::abort(message, class = error_class, parent = parent, call = error_call)
+      Execution halted
+    THUNDER FAILED (exit 1)
+       22. │   └─rlang:::signal_abort(cnd, .file)
+       23. │     └─base::signalCondition(cnd)
+       24. └─dplyr (local) `<fn>`(`<dpl:::__>`)
+       25.   └─rlang::abort(message, class = error_class, parent = parent, call = error_call)
+      Execution halted
+    THUNDER FAILED (exit 1)
+       22. │   └─rlang:::signal_abort(cnd, .file)
+       23. │     └─base::signalCondition(cnd)
+       24. └─dplyr (local) `<fn>`(`<dpl:::__>`)
+       25.   └─rlang::abort(message, class = error_class, parent = parent, call = error_call)
+      Execution halted
+    THUNDER FAILED (exit 1)
+       22. │   └─rlang:::signal_abort(cnd, .file)
+       23. │     └─base::signalCondition(cnd)
+       24. └─dplyr (local) `<fn>`(`<dpl:::__>`)
+       25.   └─rlang::abort(message, class = error_class, parent = parent, call = error_call)
+      Execution halted
+    THUNDER FAILED (exit 1)
+       22. │   └─rlang:::signal_abort(cnd, .file)
+       23. │     └─base::signalCondition(cnd)
+       24. └─dplyr (local) `<fn>`(`<dpl:::__>`)
+       25.   └─rlang::abort(message, class = error_class, parent = parent, call = error_call)
+      Execution halted
+    THUNDER FAILED (exit 1)
+       22. │   └─rlang:::signal_abort(cnd, .file)
+       23. │     └─base::signalCondition(cnd)
+       24. └─dplyr (local) `<fn>`(`<dpl:::__>`)
+       25.   └─rlang::abort(message, class = error_class, parent = parent, call = error_call)
+      Execution halted
